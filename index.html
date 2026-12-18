@@ -176,7 +176,7 @@ function setupMic(btnId,targetId,statusId){
   };
 }
 setupMic("mic1","p1Text","micStatus1");setupMic("mic2","p2Text","micStatus2");
-const judgeBtn=document.getElementById("judgeBtn");
+  const judgeBtn=document.getElementById("judgeBtn");
 judgeBtn.onclick=async()=>{
   const p1Name=document.getElementById("p1Name").value.trim()||"Player 1";
   const p2Name=document.getElementById("p2Name").value.trim()||"Player 2";
@@ -204,7 +204,7 @@ judgeBtn.onclick=async()=>{
         if(!res.ok){
           const msg=typeof data.error==="string"?data.error:(data.error?.message||`HTTP ${res.status}`);
           if(attempt<delays.length&&isRetryable(res.status,msg)){await sleep(delays[attempt]);continue;}
-          const ne=new Error(msg);ne.noRetry=true;throw ne;
+          const ne=new Error(msg);ne.noRetry=true;ne.status=res.status;throw ne;
         }
         const text=data.candidates?.[0]?.content?.parts?.[0]?.text||"";
         const s=text.indexOf("{"),e=text.lastIndexOf("}");
@@ -219,4 +219,113 @@ judgeBtn.onclick=async()=>{
     }
     if(!verdict)throw lastErr||new Error("No verdict");
     const rawF=Number(verdict.p1_fault);
-    const p1f=Number.isFinite(raw
+    let p1f=Number.isFinite(rawF)?Math.max(1,Math.min(99,Math.round(rawF))):55;
+    if(p1f===50)p1f=55;
+    verdict.p1_fault=p1f;
+    verdict.p2_fault=100-p1f;
+    if(!verdict.guilty_name)verdict.guilty_name=p1f>verdict.p2_fault?p1Name:p2Name;
+    if(!verdict.penalty_target)verdict.penalty_target=verdict.guilty_name;
+    currentVerdict=verdict;
+    currentMeta={p1Name,p2Name,selectedJudge};
+    renderVerdict(verdict,currentMeta,true);
+  }catch(err){
+    const msg=err&&err.message?err.message:"";
+    if(isRetryable(err?.status||0,msg)){
+      showFormError(jaMode
+        ?"ただいま法廷が混み合っています。少し待ってから、もう一度「DELIVER VERDICT」を押してください。"
+        :"The courtroom is busy right now. Please wait a moment and tap DELIVER VERDICT again.");
+    }else{
+      showFormError(jaMode
+        ?"判決の作成中にエラーが起きました。少し待ってからもう一度お試しください。"
+        :"Could not deliver the verdict right now. Please try again in a moment.");
+    }
+  }finally{
+    clearInterval(stepTimer);
+    overlay.classList.remove("show");
+    judgeBtn.disabled=false;
+  }
+};
+function renderVerdict(v,meta,locked){
+  document.getElementById("inputScreen").style.display="none";
+  document.getElementById("verdictScreen").classList.add("show");
+  document.getElementById("verdictCard").classList.toggle("blurred",locked);
+  const g=(v.guilty_name||meta.p1Name).toUpperCase();
+  const pt=(v.penalty_target||v.guilty_name||meta.p1Name).toUpperCase();
+  document.getElementById("vStamp").textContent=`${g} — GUILTY`;
+  document.getElementById("vTitle").textContent=v.verdict_title||"";
+  document.getElementById("vP1Label").textContent=`${meta.p1Name}: ${v.p1_fault}%`;
+  document.getElementById("vP2Label").textContent=`${meta.p2Name}: ${v.p2_fault}%`;
+  document.getElementById("vBar1").style.width=`${v.p1_fault}%`;
+  document.getElementById("vBar2").style.width=`${v.p2_fault}%`;
+  document.getElementById("vC1Who").textContent=meta.p1Name;
+  document.getElementById("vC1Text").textContent=v.p1_charge||"";
+  document.getElementById("vC2Who").textContent=meta.p2Name;
+  document.getElementById("vC2Text").textContent=v.p2_charge||"";
+  document.getElementById("vReason").textContent=v.reasoning||"";
+  document.getElementById("vPenTarget").textContent=`PENALTY FOR ${pt}`;
+  document.getElementById("vPenText").textContent=v.penalty_mission||"";
+  document.getElementById("vQuote").textContent=v.share_quote?`"${v.share_quote}"`:"";
+  scrollTopNow();
+}
+function unlockUI(){
+  const c=document.getElementById("verdictCard");
+  c.classList.remove("blurred");
+  c.classList.add("shake");
+  playUnlock();
+  setTimeout(()=>c.classList.remove("shake"),400);
+}
+document.getElementById("unlockBtn").onclick=()=>{
+  if(STRIPE_PAYMENT_LINK&&STRIPE_PAYMENT_LINK.startsWith("https://")){
+    try{
+      if(currentVerdict&&currentMeta){
+        localStorage.setItem(STORAGE_KEY_PENDING,JSON.stringify({verdict:currentVerdict,meta:currentMeta}));
+      }
+    }catch(_){}
+    window.location.href=STRIPE_PAYMENT_LINK;
+  }else{
+    unlockUI();
+  }
+};
+function checkUnlockReturn(){
+  const params=new URLSearchParams(window.location.search);
+  if(params.get("unlocked")==="1"){
+    try{
+      const raw=localStorage.getItem(STORAGE_KEY_PENDING);
+      if(raw){
+        const parsed=JSON.parse(raw);
+        if(parsed&&parsed.verdict&&parsed.meta){
+          currentVerdict=parsed.verdict;
+          currentMeta=parsed.meta;
+          renderVerdict(currentVerdict,currentMeta,false);
+          playUnlock();
+          localStorage.removeItem(STORAGE_KEY_PENDING);
+        }
+      }
+    }catch(_){}
+    try{window.history.replaceState({},"",window.location.pathname);}catch(_){}
+  }
+}
+if(document.readyState==="loading"){window.addEventListener("DOMContentLoaded",checkUnlockReturn);}else{checkUnlockReturn();}
+document.getElementById("resetBtn").onclick=()=>{
+  document.getElementById("verdictScreen").classList.remove("show");
+  document.getElementById("inputScreen").style.display="block";
+  showFormError("");
+  scrollTopNow();
+};
+document.getElementById("shareBtn").onclick=()=>{
+  if(!currentVerdict||!currentMeta)return;
+  const c=document.getElementById("shareCanvas"),ctx=c.getContext("2d");
+  ctx.fillStyle="#09090B";ctx.fillRect(0,0,1080,1920);
+  ctx.strokeStyle="#D6B25E";ctx.lineWidth=8;ctx.strokeRect(60,60,960,1800);
+  ctx.fillStyle="#D6B25E";ctx.font="bold 46px serif";ctx.textAlign="center";ctx.fillText("⚖️ VERDICT AI",540,200);
+  ctx.fillStyle="#EF4444";ctx.font="bold 42px monospace";ctx.fillText(`${(currentVerdict.guilty_name||currentMeta.p1Name).toUpperCase()} IS GUILTY`,540,320,860);
+  ctx.fillStyle="#F4F4F5";ctx.font="bold 64px serif";ctx.fillText(currentVerdict.verdict_title||"",540,460,860);
+  ctx.fillStyle="#FB7185";ctx.font="bold 54px monospace";ctx.fillText(`${currentMeta.p1Name} ${currentVerdict.p1_fault}%  vs  ${currentMeta.p2Name} ${currentVerdict.p2_fault}%`,540,620,860);
+  ctx.fillStyle="#D6B25E";ctx.font="bold 38px sans-serif";ctx.fillText("MAKEUP PENALTY",540,860);
+  ctx.fillStyle="#E4E4E7";ctx.font="40px sans-serif";ctx.fillText(currentVerdict.penalty_mission||"",540,950,840);
+  ctx.fillStyle="#A1A1AA";ctx.font="italic 38px serif";ctx.fillText(`"${currentVerdict.share_quote||""}"`,540,1680,860);
+  const link=document.createElement("a");link.download="verdict-ai-result.png";link.href=c.toDataURL("image/png");link.click();
+};
+</script>
+</body>
+</html>
