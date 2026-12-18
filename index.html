@@ -11,13 +11,14 @@
 :root{--bg:#09090B;--surface:#131317;--surface-2:#1C1C22;--border:rgba(214,178,94,0.22);--gold:#D6B25E;--gold-light:#F3D999;--text:#F4F4F5;--muted:#A1A1AA;--p1:#E11D48;--p2:#2563EB;--danger:#EF4444;}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,sans-serif;min-height:100vh;display:flex;justify-content:center;overflow-x:hidden;}
-.app{width:100%;max-width:460px;padding:18px 16px 60px;position:relative;}
+.app{width:100%;max-width:460px;padding:18px 16px calc(110px + env(safe-area-inset-bottom));position:relative;}
 .header{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:18px;}
 .brand{display:flex;align-items:center;gap:10px;}
 .brand-icon{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#272216,#131317);border:1px solid var(--gold);display:grid;place-items:center;font-size:16px;}
 .brand h1{margin:0;font-family:'Playfair Display',serif;font-size:20px;letter-spacing:0.06em;color:var(--gold-light);}
 .brand span{display:block;font-size:10px;letter-spacing:0.16em;color:var(--muted);text-transform:uppercase;}
-.sound-btn{background:var(--surface);border:1px solid var(--border);color:var(--gold-light);border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;}
+.sound-btn,.lang-btn{background:var(--surface);border:1px solid var(--border);color:var(--gold-light);border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;}
+.lang-btn{padding:4px 10px;font-size:11px;letter-spacing:0.02em;text-transform:none;}
 .section-label{font-size:11px;font-weight:700;letter-spacing:0.14em;color:var(--gold);text-transform:uppercase;margin:16px 0 8px;display:flex;justify-content:space-between;align-items:center;}
 .presets{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;}
 .presets::-webkit-scrollbar{display:none;}
@@ -33,6 +34,10 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',-apple-
 .name-input{background:transparent;border:none;color:var(--text);font-size:13px;font-weight:700;width:120px;outline:none;border-bottom:1px dashed rgba(255,255,255,0.2);padding-bottom:2px;}
 .mic-btn{background:var(--surface-2);border:1px solid var(--border);color:var(--gold-light);border-radius:99px;padding:5px 10px;font-size:11px;font-weight:600;cursor:pointer;}
 .mic-btn.recording{background:rgba(239,68,68,0.2);border-color:var(--danger);color:#FCA5A5;animation:pulse 1s infinite;}
+.mic-status{display:none;font-size:11px;line-height:1.45;margin-top:8px;padding:6px 10px;border-radius:8px;word-break:break-word;}
+.mic-status.show{display:block;}
+.mic-status.live{color:var(--gold-light);background:rgba(214,178,94,0.1);border:1px solid var(--border);}
+.mic-status.err{color:#FCA5A5;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.35);}
 @keyframes pulse{50%{opacity:0.6;}}
 textarea{width:100%;min-height:76px;background:#0D0D10;border:1px solid rgba(255,255,255,0.08);border-radius:12px;color:var(--text);font-family:inherit;font-size:14px;padding:10px 12px;resize:vertical;outline:none;line-height:1.5;}
 textarea:focus{border-color:var(--gold);}
@@ -68,17 +73,17 @@ textarea:focus{border-color:var(--gold);}
 </head>
 <body>
 <div class="app" id="app">
-<header class="header"><div class="brand"><div class="brand-icon">⚖️</div><div><h1>VERDICT AI</h1><span>Relationship Courtroom</span></div></div><button class="sound-btn" id="soundToggle">🔊 Sound ON</button></header>
+<header class="header"><div class="brand"><div class="brand-icon">⚖️</div><div><h1>VERDICT AI</h1><span>Relationship Courtroom</span></div></div><button class="sound-btn" id="soundToggle" type="button">🔊 Sound ON</button></header>
 <main id="inputScreen">
 <div class="section-label"><span>Quick Fight Presets</span></div><div class="presets" id="presetList"></div>
 <div class="section-label"><span>Select Judge</span></div><div class="judges" id="judgeList"></div>
-<div class="section-label"><span>Statements</span></div>
-<div class="card"><div class="card-head"><div class="player-badge"><span class="dot" style="background:var(--p1)"></span><input class="name-input" id="p1Name" value="Boyfriend" /></div><button class="mic-btn" id="mic1">🎙️ Voice</button></div><textarea id="p1Text" placeholder="State your side of the argument..."></textarea></div>
-<div class="card"><div class="card-head"><div class="player-badge"><span class="dot" style="background:var(--p2)"></span><input class="name-input" id="p2Name" value="Girlfriend" /></div><button class="mic-btn" id="mic2">🎙️ Voice</button></div><textarea id="p2Text" placeholder="State your side of the argument..."></textarea></div>
-<button class="cta-btn" id="judgeBtn">⚖️ DELIVER VERDICT</button>
+<div class="section-label"><span>Statements</span><button class="lang-btn" id="micLangBtn" type="button">🎙️ 日本語 (JA)</button></div>
+<div class="card"><div class="card-head"><div class="player-badge"><span class="dot" style="background:var(--p1)"></span><input class="name-input" id="p1Name" value="Boyfriend" /></div><button class="mic-btn" id="mic1" type="button">🎙️ Voice</button></div><textarea id="p1Text" placeholder="State your side of the argument..."></textarea><div class="mic-status" id="micStatus1"></div></div>
+<div class="card"><div class="card-head"><div class="player-badge"><span class="dot" style="background:var(--p2)"></span><input class="name-input" id="p2Name" value="Girlfriend" /></div><button class="mic-btn" id="mic2" type="button">🎙️ Voice</button></div><textarea id="p2Text" placeholder="State your side of the argument..."></textarea><div class="mic-status" id="micStatus2"></div></div>
+<button class="cta-btn" id="judgeBtn" type="button">⚖️ DELIVER VERDICT</button>
 </main>
 <section class="verdict-wrap" id="verdictScreen"><div class="verdict-card blurred" id="verdictCard">
-<div class="paywall-box" id="paywallBox"><div class="lock-badge">VERDICT READY</div><h2 class="paywall-title">Who's Actually Wrong?</h2><p class="paywall-sub">Our AI Judge has calculated the exact fault percentage, charges, and makeup penalty.</p><button class="cta-btn" id="unlockBtn">🔓 UNLOCK VERDICT ($1.99)</button></div>
+<div class="paywall-box" id="paywallBox"><div class="lock-badge">VERDICT READY</div><h2 class="paywall-title">Who's Actually Wrong?</h2><p class="paywall-sub">Our AI Judge has calculated the exact fault percentage, charges, and makeup penalty.</p><button class="cta-btn" id="unlockBtn" type="button">🔓 UNLOCK VERDICT ($1.99)</button></div>
 <div class="verdict-content">
 <div class="stamp" id="vStamp">GUILTY</div><h2 class="v-title" id="vTitle"></h2>
 <div class="bar-labels"><span style="color:#FB7185" id="vP1Label"></span><span style="color:#60A5FA" id="vP2Label"></span></div>
@@ -87,7 +92,7 @@ textarea:focus{border-color:var(--gold);}
 <div class="reasoning" id="vReason"></div>
 <div class="penalty-box"><div class="penalty-label" id="vPenTarget">MAKEUP PENALTY</div><div class="penalty-text" id="vPenText"></div></div>
 <div class="quote" id="vQuote"></div>
-<div class="actions-row"><button class="sub-btn" id="shareBtn">📸 Save Story Card</button><button class="sub-btn" id="resetBtn">🔄 New Case</button></div>
+<div class="actions-row"><button class="sub-btn" id="shareBtn" type="button">📸 Save Story Card</button><button class="sub-btn" id="resetBtn" type="button">🔄 New Case</button></div>
 </div></div></section></div>
 <div class="overlay" id="loadingOverlay"><div class="gavel-anim">🔨</div><div class="overlay-title">Court in Session...</div><div class="overlay-sub" id="loadingSub">Analyzing excuses & emotional damage</div></div>
 <canvas id="shareCanvas" width="1080" height="1920" style="display:none"></canvas>
@@ -107,22 +112,62 @@ const JUDGES = [
   {id:"chaotic",name:"🔥 Reality TV Host",desc:"Maximum drama & spice"}
 ];
 let soundOn=true,selectedJudge="roast",currentVerdict=null,currentMeta=null;
+let micLang=(navigator.language||"").toLowerCase().startsWith("ja")?"ja-JP":"en-US";
+let activeRec=null,activeBtn=null;
+const isJa=()=>micLang==="ja-JP";
 const AudioCtx=window.AudioContext||window.webkitAudioContext;let actx=null;
 function getCtx(){if(!actx)actx=new AudioCtx();if(actx.state==="suspended")actx.resume();return actx;}
 function playGavel(){if(!soundOn)return;const ctx=getCtx(),now=ctx.currentTime,osc=ctx.createOscillator(),g=ctx.createGain();osc.type="triangle";osc.frequency.setValueAtTime(160,now);osc.frequency.exponentialRampToValueAtTime(42,now+0.14);g.gain.setValueAtTime(0.7,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.22);osc.connect(g);g.connect(ctx.destination);osc.start(now);osc.stop(now+0.23);}
 function playUnlock(){if(!soundOn)return;const ctx=getCtx(),now=ctx.currentTime;[329.63,415.30,493.88,659.25].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0.001,now+i*0.05);g.gain.linearRampToValueAtTime(0.14,now+i*0.05+0.03);g.gain.exponentialRampToValueAtTime(0.001,now+i*0.05+0.6);o.connect(g);g.connect(ctx.destination);o.start(now+i*0.05);o.stop(now+i*0.05+0.65);});}
 const presetList=document.getElementById("presetList");
-PRESETS.forEach(p=>{const btn=document.createElement("button");btn.className="preset-chip";btn.textContent=p.label;btn.onclick=()=>{document.querySelectorAll(".preset-chip").forEach(b=>b.classList.remove("active"));btn.classList.add("active");document.getElementById("p1Name").value=p.p1;document.getElementById("p2Name").value=p.p2;document.getElementById("p1Text").value=p.t1;document.getElementById("p2Text").value=p.t2;};presetList.appendChild(btn);});
+PRESETS.forEach(p=>{const btn=document.createElement("button");btn.type="button";btn.className="preset-chip";btn.textContent=p.label;btn.onclick=()=>{document.querySelectorAll(".preset-chip").forEach(b=>b.classList.remove("active"));btn.classList.add("active");document.getElementById("p1Name").value=p.p1;document.getElementById("p2Name").value=p.p2;document.getElementById("p1Text").value=p.t1;document.getElementById("p2Text").value=p.t2;};presetList.appendChild(btn);});
 const judgeList=document.getElementById("judgeList");
-JUDGES.forEach(j=>{const card=document.createElement("button");card.className="judge-card"+(j.id===selectedJudge?" active":"");card.innerHTML=`<div class="judge-name">${j.name}</div><div class="judge-desc">${j.desc}</div>`;card.onclick=()=>{selectedJudge=j.id;document.querySelectorAll(".judge-card").forEach(c=>c.classList.remove("active"));card.classList.add("active");};judgeList.appendChild(card);});
+JUDGES.forEach(j=>{const card=document.createElement("button");card.type="button";card.className="judge-card"+(j.id===selectedJudge?" active":"");card.innerHTML=`<div class="judge-name">${j.name}</div><div class="judge-desc">${j.desc}</div>`;card.onclick=()=>{selectedJudge=j.id;document.querySelectorAll(".judge-card").forEach(c=>c.classList.remove("active"));card.classList.add("active");};judgeList.appendChild(card);});
 document.getElementById("soundToggle").onclick=e=>{soundOn=!soundOn;e.target.textContent=soundOn?"🔊 Sound ON":"🔇 Muted";};
-function setupMic(btnId,targetId){const btn=document.getElementById(btnId),SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){btn.style.display="none";return;}let rec=null,on=false;btn.onclick=()=>{if(on){rec.stop();return;}rec=new SR();rec.lang="en-US";rec.interimResults=false;rec.onstart=()=>{on=true;btn.classList.add("recording");btn.textContent="⏹ Stop";};rec.onresult=e=>{const t=e.results[0][0].transcript,a=document.getElementById(targetId);a.value=(a.value?a.value+" ":"")+t;};rec.onend=()=>{on=false;btn.classList.remove("recording");btn.textContent="🎙️ Voice";};rec.start();};}
-setupMic("mic1","p1Text");setupMic("mic2","p2Text");
+const micLangBtn=document.getElementById("micLangBtn");
+function updateLangBtn(){micLangBtn.textContent=isJa()?"🎙️ 日本語 (JA)":"🎙️ English (EN)";}
+updateLangBtn();
+micLangBtn.onclick=()=>{if(activeRec){activeRec._sw=true;try{activeRec.stop();}catch(_){}}micLang=isJa()?"en-US":"ja-JP";updateLangBtn();};
+function resetMicBtn(b){b.classList.remove("recording");b.textContent="🎙️ Voice";}
+function setMicStatus(el,msg,type){el.textContent=msg||"";el.className="mic-status"+(msg?" show":"")+(type?" "+type:"");}
+function setupMic(btnId,targetId,statusId){
+  const btn=document.getElementById(btnId),st=document.getElementById(statusId);
+  btn.onclick=()=>{
+    const ja=isJa();
+    if(activeRec&&activeBtn===btn){try{activeRec.stop();}catch(_){}return;}
+    if(activeRec){activeRec._sw=true;try{activeRec.stop();}catch(_){}if(activeBtn)resetMicBtn(activeBtn);activeRec=null;activeBtn=null;}
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){setMicStatus(st,ja?"このブラウザは音声認識非対応です。入力欄をタップしキーボードのマイクキーを使ってください。":"Voice recognition not supported here. Use your keyboard mic.","err");return;}
+    const rec=new SR();let hadErr=false,gotFinal=false;
+    rec.lang=micLang;rec.interimResults=true;rec.continuous=false;
+    rec.onstart=()=>{if(activeRec!==rec)return;btn.classList.add("recording");btn.textContent="⏹ Stop";setMicStatus(st,ja?"聞き取り中… 話してください":"Listening… speak now","live");};
+    rec.onresult=e=>{
+      let fin="",mid="";
+      for(let i=e.resultIndex;i<e.results.length;i++){const tr=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=tr;else mid+=tr;}
+      if(fin){gotFinal=true;const a=document.getElementById(targetId),sep=!ja&&a.value&&!a.value.endsWith(" ")?" ":"";a.value=a.value+sep+fin.trim();setMicStatus(st,ja?"✅ 入力しました":"✅ Added","live");}
+      else if(mid){setMicStatus(st,"…"+mid,"live");}
+    };
+    rec.onerror=e=>{
+      if(e.error==="aborted")return;hadErr=true;
+      const M=ja?{"not-allowed":"マイクが許可されていません。設定→Safari→マイクを「許可」にしてください。","service-not-allowed":"音声入力が制限されています。設定→一般→キーボード→音声入力を有効にしてください。","no-speech":"音声が聞き取れませんでした。もう一度話してください。","audio-capture":"マイクを使用できません。他アプリを閉じて確認してください。","network":"通信エラーで音声認識に失敗しました。電波状況を確認してください。","language-not-supported":"この端末では日本語の音声認識に非対応です。"}:{"not-allowed":"Mic blocked. Allow Microphone in Safari Settings.","service-not-allowed":"Speech service blocked. Enable Dictation in iOS Settings.","no-speech":"No speech heard. Please try again.","audio-capture":"Microphone unavailable or busy.","network":"Network error. Check connection.","language-not-supported":"Language not supported on this device."};
+      setMicStatus(st,M[e.error]||(ja?`音声エラー: ${e.error}`:`Voice error: ${e.error}`),"err");
+    };
+    rec.onnomatch=()=>{hadErr=true;setMicStatus(st,ja?"認識できませんでした。ゆっくり話してみてください。":"Could not recognize speech. Please try again.","err");};
+    rec.onend=()=>{
+      resetMicBtn(btn);if(activeRec===rec){activeRec=null;activeBtn=null;}
+      if(!hadErr&&!gotFinal&&!rec._sw){setMicStatus(st,ja?"文字に変換されませんでした。入力欄のキーボードにあるマイクキーでも音声入力できます。":"No text captured. You can also use your keyboard mic.","err");}
+      else if(!hadErr&&gotFinal){setTimeout(()=>{if(st.textContent.startsWith("✅"))setMicStatus(st,"","");},2500);}
+    };
+    activeRec=rec;activeBtn=btn;
+    try{rec.start();}catch(err){hadErr=true;resetMicBtn(btn);activeRec=null;activeBtn=null;setMicStatus(st,(ja?"起動エラー: ":"Start error: ")+(err.message||err),"err");}
+  };
+}
+setupMic("mic1","p1Text","micStatus1");setupMic("mic2","p2Text","micStatus2");
 document.getElementById("judgeBtn").onclick=async()=>{
   const p1Name=document.getElementById("p1Name").value.trim()||"Player 1",p2Name=document.getElementById("p2Name").value.trim()||"Player 2",p1Text=document.getElementById("p1Text").value.trim(),p2Text=document.getElementById("p2Text").value.trim();
   if(!p1Text||!p2Text){alert("Please enter both sides of the argument!");return;}
   const overlay=document.getElementById("loadingOverlay");overlay.classList.add("show");playGavel();setTimeout(playGavel,350);
-  const sysPrompt=`You are VERDICT AI, the world's sharpest, funniest relationship judge. Tone mode: ${selectedJudge}. Rules: 1. Be fair, witty, and TikTok-shareable. Never encourage breaking up. 2. Fault percentages MUST be integers adding up to 100, never 50/50. 3. Output ONLY valid JSON matching: {"verdict_title":"Punchy headline under 45 chars","p1_fault":75,"p2_fault":25,"guilty_name":"Name of person with higher fault","p1_charge":"Funny 3-5 word charge","p2_charge":"Funny 3-5 word charge","reasoning":"Sharp 2-3 sentence verdict explanation","penalty_target":"Name of guilty party","penalty_mission":"Specific, cute, low-cost makeup mission to do today","share_quote":"One-liner punchline under 50 chars"}`;
+  const sysPrompt=`You are VERDICT AI, the world's sharpest, funniest relationship judge. Tone mode: ${selectedJudge}. Rules: 1. Write all JSON text values in the same language as the statements. 2. Be fair, witty, and TikTok-shareable. Never encourage breaking up. 3. Fault percentages MUST be integers adding up to 100, never 50/50. 4. Output ONLY valid JSON matching: {"verdict_title":"Punchy headline under 45 chars","p1_fault":75,"p2_fault":25,"guilty_name":"Name of person with higher fault","p1_charge":"Funny 3-5 word charge","p2_charge":"Funny 3-5 word charge","reasoning":"Sharp 2-3 sentence verdict explanation","penalty_target":"Name of guilty party","penalty_mission":"Specific, cute, low-cost makeup mission to do today","share_quote":"One-liner punchline under 50 chars"}`;
   try{
     const res=await fetch("/api/verdict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"gemini-2.5-flash",systemInstruction:{parts:[{text:sysPrompt}]},contents:[{role:"user",parts:[{text:`${p1Name}: ${p1Text}\n\n${p2Name}: ${p2Text}`}]}],generationConfig:{responseMimeType:"application/json",temperature:0.9}})});
     const data=await res.json();if(!res.ok)throw new Error(data.error||"API failed");
