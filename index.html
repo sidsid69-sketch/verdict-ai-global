@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>VERDICT AI — The Relationship Courtroom</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,14 +10,15 @@
 <style>
 :root{--bg:#09090B;--surface:#131317;--surface-2:#1C1C22;--border:rgba(214,178,94,0.22);--gold:#D6B25E;--gold-light:#F3D999;--text:#F4F4F5;--muted:#A1A1AA;--p1:#E11D48;--p2:#2563EB;--danger:#EF4444;}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,sans-serif;min-height:100vh;display:flex;justify-content:center;overflow-x:hidden;}
-.app{width:100%;max-width:460px;padding:18px 16px calc(110px + env(safe-area-inset-bottom));position:relative;}
-.header{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:18px;}
-.brand{display:flex;align-items:center;gap:10px;}
-.brand-icon{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#272216,#131317);border:1px solid var(--gold);display:grid;place-items:center;font-size:16px;}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,sans-serif;min-height:100vh;overflow-x:hidden;}
+body{display:flex;justify-content:center;}
+.app{width:100%;max-width:460px;padding:calc(18px + env(safe-area-inset-top)) 16px calc(148px + env(safe-area-inset-bottom));position:relative;}
+.header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:18px;}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;}
+.brand-icon{width:34px;height:34px;flex-shrink:0;border-radius:10px;background:linear-gradient(135deg,#272216,#131317);border:1px solid var(--gold);display:grid;place-items:center;font-size:16px;}
 .brand h1{margin:0;font-family:'Playfair Display',serif;font-size:20px;letter-spacing:0.06em;color:var(--gold-light);}
 .brand span{display:block;font-size:10px;letter-spacing:0.16em;color:var(--muted);text-transform:uppercase;}
-.sound-btn,.lang-btn{background:var(--surface);border:1px solid var(--border);color:var(--gold-light);border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;}
+.sound-btn,.lang-btn{background:var(--surface);border:1px solid var(--border);color:var(--gold-light);border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0;}
 .lang-btn{padding:4px 10px;font-size:11px;letter-spacing:0.02em;text-transform:none;}
 .section-label{font-size:11px;font-weight:700;letter-spacing:0.14em;color:var(--gold);text-transform:uppercase;margin:16px 0 8px;display:flex;justify-content:space-between;align-items:center;}
 .presets{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;}
@@ -38,20 +39,23 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',-apple-
 .mic-status.show{display:block;}
 .mic-status.live{color:var(--gold-light);background:rgba(214,178,94,0.1);border:1px solid var(--border);}
 .mic-status.err{color:#FCA5A5;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.35);}
+.form-error{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.38);color:#FCA5A5;font-size:13px;line-height:1.5;}
+.form-error.show{display:block;}
 @keyframes pulse{50%{opacity:0.6;}}
 textarea{width:100%;min-height:76px;background:#0D0D10;border:1px solid rgba(255,255,255,0.08);border-radius:12px;color:var(--text);font-family:inherit;font-size:14px;padding:10px 12px;resize:vertical;outline:none;line-height:1.5;}
 textarea:focus{border-color:var(--gold);}
-.cta-btn{width:100%;padding:16px;border:none;border-radius:14px;background:linear-gradient(135deg,#E5C16C,#B88E36);color:#09090B;font-size:15px;font-weight:800;letter-spacing:0.04em;cursor:pointer;margin-top:8px;box-shadow:0 8px 24px rgba(214,178,94,0.25);transition:transform 0.15s;}
-.cta-btn:active{transform:scale(0.98);}.cta-btn:disabled{opacity:0.5;cursor:not-allowed;}
-.overlay{position:fixed;inset:0;background:rgba(9,9,11,0.94);backdrop-filter:blur(10px);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:50;padding:24px;text-align:center;}
+.cta-btn{width:100%;padding:16px;border:none;border-radius:14px;background:linear-gradient(135deg,#E5C16C,#B88E36);color:#09090B;font-size:15px;font-weight:800;letter-spacing:0.04em;cursor:pointer;margin-top:12px;margin-bottom:16px;box-shadow:0 8px 24px rgba(214,178,94,0.25);transition:transform 0.15s;}
+.cta-btn:active{transform:scale(0.98);}.cta-btn:disabled{opacity:0.55;cursor:not-allowed;}
+.overlay{position:fixed;inset:0;background:rgba(9,9,11,0.95);backdrop-filter:blur(10px);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:50;padding:24px;text-align:center;}
 .overlay.show{display:flex;}.gavel-anim{font-size:64px;animation:slam 0.55s ease-in-out infinite;}
 @keyframes slam{0%,100%{transform:rotate(-28deg);}50%{transform:rotate(12deg) scale(1.08);}}
-.overlay-title{font-family:'Playfair Display',serif;font-size:24px;color:var(--gold-light);margin-top:16px;}.overlay-sub{font-size:13px;color:var(--muted);margin-top:6px;}
-.verdict-wrap{display:none;margin-top:10px;position:relative;}.verdict-wrap.show{display:block;}
-.verdict-card{background:linear-gradient(180deg,#16161C,#0E0E12);border:1px solid var(--gold);border-radius:20px;padding:20px 18px;position:relative;overflow:hidden;}
+.overlay-title{font-family:'Playfair Display',serif;font-size:24px;color:var(--gold-light);margin-top:16px;}.overlay-sub{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5;}
+.verdict-wrap{display:none;margin-top:4px;position:relative;}.verdict-wrap.show{display:block;}
+.verdict-card{background:linear-gradient(180deg,#16161C,#0E0E12);border:1px solid var(--gold);border-radius:20px;padding:20px 18px;min-height:420px;position:relative;overflow:hidden;}
 .blurred .verdict-content{filter:blur(14px);user-select:none;pointer-events:none;}
 .paywall-box{position:absolute;inset:0;z-index:10;background:linear-gradient(180deg,rgba(9,9,11,0.35),rgba(9,9,11,0.92) 55%);display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;}
 .blurred .paywall-box{display:flex;}
+.paywall-box .cta-btn{margin-bottom:0;}
 .lock-badge{background:rgba(214,178,94,0.16);border:1px solid var(--gold);color:var(--gold-light);font-size:11px;font-weight:700;padding:4px 12px;border-radius:99px;letter-spacing:0.1em;margin-bottom:10px;}
 .paywall-title{font-family:'Playfair Display',serif;font-size:22px;margin:0 0 8px;}.paywall-sub{font-size:13px;color:var(--muted);margin:0 0 18px;line-height:1.5;}
 .stamp{display:inline-block;border:2px solid var(--danger);color:var(--danger);font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;padding:3px 10px;border-radius:6px;letter-spacing:0.14em;transform:rotate(-3deg);margin-bottom:10px;}
@@ -66,7 +70,7 @@ textarea:focus{border-color:var(--gold);}
 .penalty-box{background:rgba(214,178,94,0.08);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:16px;}
 .penalty-label{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px;}.penalty-text{font-size:14px;font-weight:600;line-height:1.5;}
 .quote{text-align:center;font-family:'Playfair Display',serif;font-style:italic;color:var(--muted);font-size:13px;margin-bottom:16px;}
-.actions-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.actions-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;}
 .sub-btn{background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:12px;padding:12px;font-size:13px;font-weight:600;cursor:pointer;}
 .shake{animation:shake 0.35s ease;}@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
 </style>
@@ -80,6 +84,7 @@ textarea:focus{border-color:var(--gold);}
 <div class="section-label"><span>Statements</span><button class="lang-btn" id="micLangBtn" type="button">🎙️ 日本語 (JA)</button></div>
 <div class="card"><div class="card-head"><div class="player-badge"><span class="dot" style="background:var(--p1)"></span><input class="name-input" id="p1Name" value="Boyfriend" /></div><button class="mic-btn" id="mic1" type="button">🎙️ Voice</button></div><textarea id="p1Text" placeholder="State your side of the argument..."></textarea><div class="mic-status" id="micStatus1"></div></div>
 <div class="card"><div class="card-head"><div class="player-badge"><span class="dot" style="background:var(--p2)"></span><input class="name-input" id="p2Name" value="Girlfriend" /></div><button class="mic-btn" id="mic2" type="button">🎙️ Voice</button></div><textarea id="p2Text" placeholder="State your side of the argument..."></textarea><div class="mic-status" id="micStatus2"></div></div>
+<div class="form-error" id="formError" role="alert"></div>
 <button class="cta-btn" id="judgeBtn" type="button">⚖️ DELIVER VERDICT</button>
 </main>
 <section class="verdict-wrap" id="verdictScreen"><div class="verdict-card blurred" id="verdictCard">
@@ -97,7 +102,7 @@ textarea:focus{border-color:var(--gold);}
 <div class="overlay" id="loadingOverlay"><div class="gavel-anim">🔨</div><div class="overlay-title">Court in Session...</div><div class="overlay-sub" id="loadingSub">Analyzing excuses & emotional damage</div></div>
 <canvas id="shareCanvas" width="1080" height="1920" style="display:none"></canvas>
 <script>
-const STRIPE_PAYMENT_LINK = "";
+const STRIPE_PAYMENT_LINK = "https://buy.stripe.com/test_bJe8wOfHw4QA7GX70I5wI00";
 const STORAGE_KEY_PENDING = "verdict_ai_global_pending";
 const PRESETS = [
   {label:"🎮 Gaming vs Venting",p1:"Boyfriend",p2:"Girlfriend",t1:"It was my only free hour to play with the boys. I was literally saying 'yeah, that sucks' while she talked, I wasn't ignoring her.",t2:"I had the worst day at work and tried to vent, and he didn't look away from his screen once. He just gave robotic 'uh-huh' replies."},
@@ -115,12 +120,20 @@ let soundOn=true,selectedJudge="roast",currentVerdict=null,currentMeta=null;
 let micLang=(navigator.language||"").toLowerCase().startsWith("ja")?"ja-JP":"en-US";
 let activeRec=null,activeBtn=null;
 const isJa=()=>micLang==="ja-JP";
+const hasJapanese=s=>/[\u3040-\u30ff\u3400-\u9fff]/.test(s||"");
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function scrollTopNow(){window.scrollTo(0,0);setTimeout(()=>window.scrollTo(0,0),60);}
+function showFormError(msg){const el=document.getElementById("formError");el.textContent=msg||"";el.classList.toggle("show",!!msg);}
+function isRetryable(status,msg){
+  if([408,429,500,502,503,504].includes(status))return true;
+  return /high demand|overload|temporar|try again|unavailable|resource_exhausted|rate|busy|timeout|failed to fetch|network|quota/i.test(msg||"");
+}
 const AudioCtx=window.AudioContext||window.webkitAudioContext;let actx=null;
-function getCtx(){if(!actx)actx=new AudioCtx();if(actx.state==="suspended")actx.resume();return actx;}
-function playGavel(){if(!soundOn)return;const ctx=getCtx(),now=ctx.currentTime,osc=ctx.createOscillator(),g=ctx.createGain();osc.type="triangle";osc.frequency.setValueAtTime(160,now);osc.frequency.exponentialRampToValueAtTime(42,now+0.14);g.gain.setValueAtTime(0.7,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.22);osc.connect(g);g.connect(ctx.destination);osc.start(now);osc.stop(now+0.23);}
-function playUnlock(){if(!soundOn)return;const ctx=getCtx(),now=ctx.currentTime;[329.63,415.30,493.88,659.25].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0.001,now+i*0.05);g.gain.linearRampToValueAtTime(0.14,now+i*0.05+0.03);g.gain.exponentialRampToValueAtTime(0.001,now+i*0.05+0.6);o.connect(g);g.connect(ctx.destination);o.start(now+i*0.05);o.stop(now+i*0.05+0.65);});}
+function getCtx(){if(!AudioCtx)return null;if(!actx)actx=new AudioCtx();if(actx.state==="suspended")actx.resume().catch(()=>{});return actx;}
+function playGavel(){if(!soundOn)return;try{const ctx=getCtx();if(!ctx)return;const now=ctx.currentTime,osc=ctx.createOscillator(),g=ctx.createGain();osc.type="triangle";osc.frequency.setValueAtTime(160,now);osc.frequency.exponentialRampToValueAtTime(42,now+0.14);g.gain.setValueAtTime(0.7,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.22);osc.connect(g);g.connect(ctx.destination);osc.start(now);osc.stop(now+0.23);}catch(_){}}
+function playUnlock(){if(!soundOn)return;try{const ctx=getCtx();if(!ctx)return;const now=ctx.currentTime;[329.63,415.30,493.88,659.25].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0.001,now+i*0.05);g.gain.linearRampToValueAtTime(0.14,now+i*0.05+0.03);g.gain.exponentialRampToValueAtTime(0.001,now+i*0.05+0.6);o.connect(g);g.connect(ctx.destination);o.start(now+i*0.05);o.stop(now+i*0.05+0.65);});}catch(_){}}
 const presetList=document.getElementById("presetList");
-PRESETS.forEach(p=>{const btn=document.createElement("button");btn.type="button";btn.className="preset-chip";btn.textContent=p.label;btn.onclick=()=>{document.querySelectorAll(".preset-chip").forEach(b=>b.classList.remove("active"));btn.classList.add("active");document.getElementById("p1Name").value=p.p1;document.getElementById("p2Name").value=p.p2;document.getElementById("p1Text").value=p.t1;document.getElementById("p2Text").value=p.t2;};presetList.appendChild(btn);});
+PRESETS.forEach(p=>{const btn=document.createElement("button");btn.type="button";btn.className="preset-chip";btn.textContent=p.label;btn.onclick=()=>{document.querySelectorAll(".preset-chip").forEach(b=>b.classList.remove("active"));btn.classList.add("active");document.getElementById("p1Name").value=p.p1;document.getElementById("p2Name").value=p.p2;document.getElementById("p1Text").value=p.t1;document.getElementById("p2Text").value=p.t2;showFormError("");};presetList.appendChild(btn);});
 const judgeList=document.getElementById("judgeList");
 JUDGES.forEach(j=>{const card=document.createElement("button");card.type="button";card.className="judge-card"+(j.id===selectedJudge?" active":"");card.innerHTML=`<div class="judge-name">${j.name}</div><div class="judge-desc">${j.desc}</div>`;card.onclick=()=>{selectedJudge=j.id;document.querySelectorAll(".judge-card").forEach(c=>c.classList.remove("active"));card.classList.add("active");};judgeList.appendChild(card);});
 document.getElementById("soundToggle").onclick=e=>{soundOn=!soundOn;e.target.textContent=soundOn?"🔊 Sound ON":"🔇 Muted";};
@@ -163,46 +176,47 @@ function setupMic(btnId,targetId,statusId){
   };
 }
 setupMic("mic1","p1Text","micStatus1");setupMic("mic2","p2Text","micStatus2");
-document.getElementById("judgeBtn").onclick=async()=>{
-  const p1Name=document.getElementById("p1Name").value.trim()||"Player 1",p2Name=document.getElementById("p2Name").value.trim()||"Player 2",p1Text=document.getElementById("p1Text").value.trim(),p2Text=document.getElementById("p2Text").value.trim();
-  if(!p1Text||!p2Text){alert("Please enter both sides of the argument!");return;}
-  const overlay=document.getElementById("loadingOverlay");overlay.classList.add("show");playGavel();setTimeout(playGavel,350);
+const judgeBtn=document.getElementById("judgeBtn");
+judgeBtn.onclick=async()=>{
+  const p1Name=document.getElementById("p1Name").value.trim()||"Player 1";
+  const p2Name=document.getElementById("p2Name").value.trim()||"Player 2";
+  const p1Text=document.getElementById("p1Text").value.trim();
+  const p2Text=document.getElementById("p2Text").value.trim();
+  const jaMode=hasJapanese(p1Text+p2Text+p1Name+p2Name);
+  if(!p1Text||!p2Text){showFormError(jaMode?"2人分の言い分を入力してください。":"Please enter both sides of the argument.");return;}
+  showFormError("");judgeBtn.disabled=true;
+  const overlay=document.getElementById("loadingOverlay"),subEl=document.getElementById("loadingSub");
+  const steps=jaMode
+    ?["言い分を精査しています…","双方の主張を突き合わせています…","過失割合とペナルティを計算中…","まもなく判決が出ます…"]
+    :["Analyzing excuses & emotional damage","Cross-examining both stories...","Finalizing fault score...","Preparing your official verdict..."];
+  let stepIdx=0;subEl.textContent=steps[0];
+  const stepTimer=setInterval(()=>{stepIdx=(stepIdx+1)%steps.length;subEl.textContent=steps[stepIdx];},2600);
+  overlay.classList.add("show");playGavel();setTimeout(playGavel,350);
   const sysPrompt=`You are VERDICT AI, the world's sharpest, funniest relationship judge. Tone mode: ${selectedJudge}. Rules: 1. Write all JSON text values in the same language as the statements. 2. Be fair, witty, and TikTok-shareable. Never encourage breaking up. 3. Fault percentages MUST be integers adding up to 100, never 50/50. 4. Output ONLY valid JSON matching: {"verdict_title":"Punchy headline under 45 chars","p1_fault":75,"p2_fault":25,"guilty_name":"Name of person with higher fault","p1_charge":"Funny 3-5 word charge","p2_charge":"Funny 3-5 word charge","reasoning":"Sharp 2-3 sentence verdict explanation","penalty_target":"Name of guilty party","penalty_mission":"Specific, cute, low-cost makeup mission to do today","share_quote":"One-liner punchline under 50 chars"}`;
+  const payload=JSON.stringify({model:"gemini-3.5-flash-lite",systemInstruction:{parts:[{text:sysPrompt}]},contents:[{role:"user",parts:[{text:`${p1Name}: ${p1Text}\n\n${p2Name}: ${p2Text}`}]}],generationConfig:{responseMimeType:"application/json",temperature:0.9}});
+  const delays=[1500,3000,4500];
   try{
-    const res=await fetch("/api/verdict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"gemini-3.5-flash-lite",systemInstruction:{parts:[{text:sysPrompt}]},contents:[{role:"user",parts:[{text:`${p1Name}: ${p1Text}\n\n${p2Name}: ${p2Text}`}]}],generationConfig:{responseMimeType:"application/json",temperature:0.9}})});
-    const data=await res.json();if(!res.ok)throw new Error(data.error||"API failed");
-    const text=data.candidates?.[0]?.content?.parts?.[0]?.text||"";
-    const s=text.indexOf("{"),e=text.lastIndexOf("}");if(s<0||e<0)throw new Error("Invalid verdict JSON");
-    const verdict=JSON.parse(text.slice(s,e+1));
-    currentVerdict=verdict;currentMeta={p1Name,p2Name,selectedJudge};renderVerdict(verdict,currentMeta,true);
-  }catch(err){alert("Error reaching court server: "+err.message);}finally{overlay.classList.remove("show");}
-};
-function renderVerdict(v,meta,locked){
-  document.getElementById("inputScreen").style.display="none";document.getElementById("verdictScreen").classList.add("show");document.getElementById("verdictCard").classList.toggle("blurred",locked);
-  const g=(v.guilty_name||meta.p1Name).toUpperCase(),pt=(v.penalty_target||v.guilty_name||meta.p1Name).toUpperCase();
-  document.getElementById("vStamp").textContent=`${g} — GUILTY`;document.getElementById("vTitle").textContent=v.verdict_title;
-  document.getElementById("vP1Label").textContent=`${meta.p1Name}: ${v.p1_fault}%`;document.getElementById("vP2Label").textContent=`${meta.p2Name}: ${v.p2_fault}%`;
-  document.getElementById("vBar1").style.width=`${v.p1_fault}%`;document.getElementById("vBar2").style.width=`${v.p2_fault}%`;
-  document.getElementById("vC1Who").textContent=meta.p1Name;document.getElementById("vC1Text").textContent=v.p1_charge;
-  document.getElementById("vC2Who").textContent=meta.p2Name;document.getElementById("vC2Text").textContent=v.p2_charge;
-  document.getElementById("vReason").textContent=v.reasoning;document.getElementById("vPenTarget").textContent=`PENALTY FOR ${pt}`;document.getElementById("vPenText").textContent=v.penalty_mission;document.getElementById("vQuote").textContent=`"${v.share_quote}"`;
-}
-function unlockUI(){const c=document.getElementById("verdictCard");c.classList.remove("blurred");c.classList.add("shake");playUnlock();setTimeout(()=>c.classList.remove("shake"),400);}
-document.getElementById("unlockBtn").onclick=()=>{if(STRIPE_PAYMENT_LINK&&STRIPE_PAYMENT_LINK.startsWith("https://")){localStorage.setItem(STORAGE_KEY_PENDING,JSON.stringify({verdict:currentVerdict,meta:currentMeta}));window.location.href=STRIPE_PAYMENT_LINK;}else{unlockUI();}};
-window.addEventListener("DOMContentLoaded",()=>{const params=new URLSearchParams(window.location.search);if(params.get("unlocked")==="1"){const raw=localStorage.getItem(STORAGE_KEY_PENDING);if(raw){const {verdict,meta}=JSON.parse(raw);currentVerdict=verdict;currentMeta=meta;renderVerdict(verdict,meta,false);playUnlock();localStorage.removeItem(STORAGE_KEY_PENDING);window.history.replaceState({},"",window.location.pathname);}}});
-document.getElementById("resetBtn").onclick=()=>{document.getElementById("verdictScreen").classList.remove("show");document.getElementById("inputScreen").style.display="block";};
-document.getElementById("shareBtn").onclick=()=>{
-  if(!currentVerdict)return;const c=document.getElementById("shareCanvas"),ctx=c.getContext("2d");
-  ctx.fillStyle="#09090B";ctx.fillRect(0,0,1080,1920);ctx.strokeStyle="#D6B25E";ctx.lineWidth=8;ctx.strokeRect(60,60,960,1800);
-  ctx.fillStyle="#D6B25E";ctx.font="bold 46px serif";ctx.textAlign="center";ctx.fillText("⚖️ VERDICT AI",540,200);
-  ctx.fillStyle="#EF4444";ctx.font="bold 42px monospace";ctx.fillText(`${(currentVerdict.guilty_name||currentMeta.p1Name).toUpperCase()} IS GUILTY`,540,320);
-  ctx.fillStyle="#F4F4F5";ctx.font="bold 64px serif";ctx.fillText(currentVerdict.verdict_title,540,460,860);
-  ctx.fillStyle="#FB7185";ctx.font="bold 54px monospace";ctx.fillText(`${currentMeta.p1Name} ${currentVerdict.p1_fault}%  vs  ${currentMeta.p2Name} ${currentVerdict.p2_fault}%`,540,620);
-  ctx.fillStyle="#D6B25E";ctx.font="bold 38px sans-serif";ctx.fillText("MAKEUP PENALTY",540,860);
-  ctx.fillStyle="#E4E4E7";ctx.font="40px sans-serif";ctx.fillText(currentVerdict.penalty_mission,540,950,840);
-  ctx.fillStyle="#A1A1AA";ctx.font="italic 38px serif";ctx.fillText(`"${currentVerdict.share_quote}"`,540,1680,860);
-  const link=document.createElement("a");link.download="verdict-ai-result.png";link.href=c.toDataURL("image/png");link.click();
-};
-</script>
-</body>
-</html>
+    let verdict=null,lastErr=null;
+    for(let attempt=0;attempt<=delays.length;attempt++){
+      try{
+        const res=await fetch("/api/verdict",{method:"POST",headers:{"Content-Type":"application/json"},body:payload});
+        const raw=await res.text();let data={};try{data=JSON.parse(raw);}catch(_){}
+        if(!res.ok){
+          const msg=typeof data.error==="string"?data.error:(data.error?.message||`HTTP ${res.status}`);
+          if(attempt<delays.length&&isRetryable(res.status,msg)){await sleep(delays[attempt]);continue;}
+          const ne=new Error(msg);ne.noRetry=true;throw ne;
+        }
+        const text=data.candidates?.[0]?.content?.parts?.[0]?.text||"";
+        const s=text.indexOf("{"),e=text.lastIndexOf("}");
+        if(s<0||e<0)throw new Error("Invalid verdict JSON");
+        verdict=JSON.parse(text.slice(s,e+1));
+        break;
+      }catch(err){
+        lastErr=err;const msg=err&&err.message?err.message:"";
+        if(!err.noRetry&&attempt<delays.length&&(/invalid verdict json/i.test(msg)||isRetryable(0,msg))){await sleep(delays[attempt]);continue;}
+        throw err;
+      }
+    }
+    if(!verdict)throw lastErr||new Error("No verdict");
+    const rawF=Number(verdict.p1_fault);
+    const p1f=Number.isFinite(raw
