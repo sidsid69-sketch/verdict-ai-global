@@ -176,7 +176,7 @@ function setupMic(btnId,targetId,statusId){
   };
 }
 setupMic("mic1","p1Text","micStatus1");setupMic("mic2","p2Text","micStatus2");
-  const judgeBtn=document.getElementById("judgeBtn");
+const judgeBtn=document.getElementById("judgeBtn");
 judgeBtn.onclick=async()=>{
   const p1Name=document.getElementById("p1Name").value.trim()||"Player 1";
   const p2Name=document.getElementById("p2Name").value.trim()||"Player 2";
@@ -231,13 +231,9 @@ judgeBtn.onclick=async()=>{
   }catch(err){
     const msg=err&&err.message?err.message:"";
     if(isRetryable(err?.status||0,msg)){
-      showFormError(jaMode
-        ?"ただいま法廷が混み合っています。少し待ってから、もう一度「DELIVER VERDICT」を押してください。"
-        :"The courtroom is busy right now. Please wait a moment and tap DELIVER VERDICT again.");
+      showFormError(jaMode?"ただいま法廷が混み合っています。少し待ってから、もう一度「DELIVER VERDICT」を押してください。":"The courtroom is busy right now. Please wait a moment and tap DELIVER VERDICT again.");
     }else{
-      showFormError(jaMode
-        ?"判決の作成中にエラーが起きました。少し待ってからもう一度お試しください。"
-        :"Could not deliver the verdict right now. Please try again in a moment.");
+      showFormError(jaMode?"判決の作成中にエラーが起きました。少し待ってからもう一度お試しください。":"Could not deliver the verdict right now. Please try again in a moment.");
     }
   }finally{
     clearInterval(stepTimer);
