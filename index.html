@@ -54,8 +54,7 @@ textarea:focus{border-color:var(--gold);}
 .verdict-card{background:linear-gradient(180deg,#16161C,#0E0E12);border:1px solid var(--gold);border-radius:20px;padding:20px 18px;min-height:420px;position:relative;overflow:hidden;}
 .blurred .verdict-content{filter:blur(14px);user-select:none;pointer-events:none;}
 .paywall-box{position:absolute;inset:0;z-index:10;background:linear-gradient(180deg,rgba(9,9,11,0.35),rgba(9,9,11,0.92) 55%);display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;}
-.blurred .paywall-box{display:flex;}
-.paywall-box .cta-btn{margin-bottom:0;}
+.blurred .paywall-box{display:flex;}.paywall-box .cta-btn{margin-bottom:0;}
 .lock-badge{background:rgba(214,178,94,0.16);border:1px solid var(--gold);color:var(--gold-light);font-size:11px;font-weight:700;padding:4px 12px;border-radius:99px;letter-spacing:0.1em;margin-bottom:10px;}
 .paywall-title{font-family:'Playfair Display','Hiragino Sans','Apple SD Gothic Neo','PingFang SC',serif;font-size:22px;margin:0 0 8px;}.paywall-sub{font-size:13px;color:var(--muted);margin:0 0 18px;line-height:1.5;}
 .stamp{display:inline-block;border:2px solid var(--danger);color:var(--danger);font-family:'JetBrains Mono','Hiragino Sans','Apple SD Gothic Neo','PingFang SC',monospace;font-size:12px;font-weight:700;padding:3px 10px;border-radius:6px;letter-spacing:0.12em;transform:rotate(-3deg);margin-bottom:10px;}
@@ -77,145 +76,66 @@ textarea:focus{border-color:var(--gold);}
 </head>
 <body>
 <div class="app" id="app">
-<header class="header">
-  <div class="brand">
-    <div class="brand-icon">⚖️</div>
-    <div><h1>VERDICT AI</h1><span id="brandSub">Relationship Courtroom</span></div>
-  </div>
-  <button class="sound-btn" id="soundToggle" type="button">🔊 Sound ON</button>
-</header>
+<header class="header"><div class="brand"><div class="brand-icon">⚖️</div><div><h1>VERDICT AI</h1><span id="brandSub">Relationship Courtroom</span></div></div><button class="sound-btn" id="soundToggle" type="button">🔊 Sound ON</button></header>
 <main id="inputScreen">
-  <div class="section-label"><span id="secPresets">Quick Fight Presets</span></div>
-  <div class="presets" id="presetList"></div>
-  <div class="section-label"><span id="secJudges">Select Judge</span></div>
-  <div class="judges" id="judgeList"></div>
-  <div class="section-label">
-    <span id="secStatements">Statements</span>
-    <select class="lang-select" id="langSelect" aria-label="Language">
-      <option value="en">🌐 English (EN)</option>
-      <option value="ja">🌐 日本語 (JA)</option>
-      <option value="ko">🌐 한국어 (KO)</option>
-      <option value="zh">🌐 中文 (ZH)</option>
-    </select>
-  </div>
-  <div class="card">
-    <div class="card-head">
-      <div class="player-badge"><span class="dot" style="background:var(--p1)"></span><input class="name-input" id="p1Name" value="Boyfriend" /></div>
-      <button class="mic-btn" id="mic1" type="button">🎙️ Voice</button>
-    </div>
-    <textarea id="p1Text" placeholder="State your side of the argument..."></textarea>
-    <div class="mic-status" id="micStatus1"></div>
-  </div>
-  <div class="card">
-    <div class="card-head">
-      <div class="player-badge"><span class="dot" style="background:var(--p2)"></span><input class="name-input" id="p2Name" value="Girlfriend" /></div>
-      <button class="mic-btn" id="mic2" type="button">🎙️ Voice</button>
-    </div>
-    <textarea id="p2Text" placeholder="State your side of the argument..."></textarea>
-    <div class="mic-status" id="micStatus2"></div>
-  </div>
-  <div class="form-error" id="formError" role="alert"></div>
-  <button class="cta-btn" id="judgeBtn" type="button">⚖️ DELIVER VERDICT</button>
+<div class="section-label"><span id="secPresets">Quick Fight Presets</span></div>
+<div class="presets" id="presetList"></div>
+<div class="section-label"><span id="secJudges">Select Judge</span></div>
+<div class="judges" id="judgeList"></div>
+<div class="section-label"><span id="secStatements">Statements</span><select class="lang-select" id="langSelect" aria-label="Language"><option value="en">🌐 English (EN)</option><option value="ja">🌐 日本語 (JA)</option><option value="ko">🌐 한국어 (KO)</option><option value="zh">🌐 中文 (ZH)</option></select></div>
+<div class="card"><div class="card-head"><div class="player-badge"><span class="dot" style="background:var(--p1)"></span><input class="name-input" id="p1Name" value="Boyfriend" /></div><button class="mic-btn" id="mic1" type="button">🎙️ Voice</button></div><textarea id="p1Text" placeholder="State your side of the argument..."></textarea><div class="mic-status" id="micStatus1"></div></div>
+<div class="card"><div class="card-head"><div class="player-badge"><span class="dot" style="background:var(--p2)"></span><input class="name-input" id="p2Name" value="Girlfriend" /></div><button class="mic-btn" id="mic2" type="button">🎙️ Voice</button></div><textarea id="p2Text" placeholder="State your side of the argument..."></textarea><div class="mic-status" id="micStatus2"></div></div>
+<div class="form-error" id="formError" role="alert"></div>
+<button class="cta-btn" id="judgeBtn" type="button">⚖️ DELIVER VERDICT</button>
 </main>
-<section class="verdict-wrap" id="verdictScreen">
-  <div class="verdict-card blurred" id="verdictCard">
-    <div class="paywall-box" id="paywallBox">
-      <div class="lock-badge" id="lockBadge">VERDICT READY</div>
-      <h2 class="paywall-title" id="paywallTitle">Who's Actually Wrong?</h2>
-      <p class="paywall-sub" id="paywallSub">Our AI Judge has calculated the exact fault percentage, charges, and makeup penalty.</p>
-      <button class="cta-btn" id="unlockBtn" type="button">🔓 UNLOCK VERDICT ($1.99)</button>
-    </div>
-    <div class="verdict-content">
-      <div class="stamp" id="vStamp">GUILTY</div>
-      <h2 class="v-title" id="vTitle"></h2>
-      <div class="bar-labels"><span style="color:#FB7185" id="vP1Label"></span><span style="color:#60A5FA" id="vP2Label"></span></div>
-      <div class="fault-bar"><div class="bar-p1" id="vBar1" style="width:50%"></div><div class="bar-p2" id="vBar2" style="width:50%"></div></div>
-      <div class="charges-grid">
-        <div class="charge-box"><div class="charge-who" id="vC1Who"></div><div class="charge-text" id="vC1Text"></div></div>
-        <div class="charge-box"><div class="charge-who" id="vC2Who"></div><div class="charge-text" id="vC2Text"></div></div>
-      </div>
-      <div class="reasoning" id="vReason"></div>
-      <div class="penalty-box"><div class="penalty-label" id="vPenTarget">MAKEUP PENALTY</div><div class="penalty-text" id="vPenText"></div></div>
-      <div class="quote" id="vQuote"></div>
-      <div class="actions-row">
-        <button class="sub-btn" id="shareBtn" type="button">📸 Save Story Card</button>
-        <button class="sub-btn" id="resetBtn" type="button">🔄 New Case</button>
-      </div>
-    </div>
-  </div>
-</section>
-</div>
-<div class="overlay" id="loadingOverlay">
-  <div class="gavel-anim">🔨</div>
-  <div class="overlay-title" id="loadingTitle">Court in Session...</div>
-  <div class="overlay-sub" id="loadingSub">Analyzing excuses & emotional damage</div>
-</div>
+<section class="verdict-wrap" id="verdictScreen"><div class="verdict-card blurred" id="verdictCard">
+<div class="paywall-box" id="paywallBox"><div class="lock-badge" id="lockBadge">VERDICT READY</div><h2 class="paywall-title" id="paywallTitle">Who's Actually Wrong?</h2><p class="paywall-sub" id="paywallSub">Our AI Judge has calculated the exact fault percentage, charges, and makeup penalty.</p><button class="cta-btn" id="unlockBtn" type="button">🔓 UNLOCK VERDICT ($1.99)</button></div>
+<div class="verdict-content">
+<div class="stamp" id="vStamp">GUILTY</div><h2 class="v-title" id="vTitle"></h2>
+<div class="bar-labels"><span style="color:#FB7185" id="vP1Label"></span><span style="color:#60A5FA" id="vP2Label"></span></div>
+<div class="fault-bar"><div class="bar-p1" id="vBar1" style="width:50%"></div><div class="bar-p2" id="vBar2" style="width:50%"></div></div>
+<div class="charges-grid"><div class="charge-box"><div class="charge-who" id="vC1Who"></div><div class="charge-text" id="vC1Text"></div></div><div class="charge-box"><div class="charge-who" id="vC2Who"></div><div class="charge-text" id="vC2Text"></div></div></div>
+<div class="reasoning" id="vReason"></div>
+<div class="penalty-box"><div class="penalty-label" id="vPenTarget">MAKEUP PENALTY</div><div class="penalty-text" id="vPenText"></div></div>
+<div class="quote" id="vQuote"></div>
+<div class="actions-row"><button class="sub-btn" id="shareBtn" type="button">📸 Save Story Card</button><button class="sub-btn" id="resetBtn" type="button">🔄 New Case</button></div>
+</div></div></section></div>
+<div class="overlay" id="loadingOverlay"><div class="gavel-anim">🔨</div><div class="overlay-title" id="loadingTitle">Court in Session...</div><div class="overlay-sub" id="loadingSub">Analyzing excuses & emotional damage</div></div>
 <canvas id="shareCanvas" width="1080" height="1920" style="display:none"></canvas>
 <script>
 const STRIPE_PAYMENT_LINK = "https://buy.stripe.com/dRm7sK0HOfYG0tSgd43F600";
 const STORAGE_KEY_PENDING = "verdict_ai_global_pending";
-
 const I18N = {
   en: {
-    htmlLang: "en",
-    speechLang: "en-US",
-    aiLang: "English",
-    spaceSep: true,
-    title: "VERDICT AI — The Relationship Courtroom",
-    subtitle: "Relationship Courtroom",
-    soundOn: "🔊 Sound ON",
-    soundOff: "🔇 Muted",
-    secPresets: "Quick Fight Presets",
-    secJudges: "Select Judge",
-    secStatements: "Statements",
-    defP1: "Boyfriend",
-    defP2: "Girlfriend",
-    placeholder: "State your side of the argument...",
-    voiceBtn: "🎙️ Voice",
-    stopBtn: "⏹ Stop",
-    judgeBtn: "⚖️ DELIVER VERDICT",
-    loadingTitle: "Court in Session...",
-    loadingSteps: [
-      "Analyzing excuses & emotional damage",
-      "Cross-examining both stories...",
-      "Finalizing fault score...",
-      "Preparing your official verdict..."
-    ],
-    lockBadge: "VERDICT READY",
-    paywallTitle: "Who's Actually Wrong?",
-    paywallSub: "Our AI Judge has calculated the exact fault percentage, charges, and makeup penalty.",
-    unlockBtn: "🔓 UNLOCK VERDICT ($1.99)",
-    shareBtn: "📸 Save Story Card",
-    resetBtn: "🔄 New Case",
-    stampFmt: g => `${g.toUpperCase()} — GUILTY`,
-    penTargetFmt: pt => `PENALTY FOR ${pt.toUpperCase()}`,
-    canvasGuiltyFmt: g => `${g.toUpperCase()} IS GUILTY`,
-    canvasPenaltyLabel: "MAKEUP PENALTY",
-    errEmpty: "Please enter both sides of the argument.",
-    errBusy: "The courtroom is busy right now. Please wait a moment and tap DELIVER VERDICT again.",
-    errGeneric: "Could not deliver the verdict right now. Please try again in a moment.",
-    micUnsupported: "Voice recognition not supported here. Use your keyboard mic.",
-    micListening: "Listening… speak now",
-    micAdded: "✅ Added",
-    micNoMatch: "Could not recognize speech. Please try again.",
-    micNoText: "No text captured. You can also use your keyboard mic.",
-    micStartErr: "Start error: ",
-    micErrPrefix: "Voice error: ",
-    micErrors: {
-      "not-allowed": "Mic blocked. Allow Microphone in Safari Settings.",
-      "service-not-allowed": "Speech service blocked. Enable Dictation in iOS Settings.",
-      "no-speech": "No speech heard. Please try again.",
-      "audio-capture": "Microphone unavailable or busy.",
-      "network": "Network error. Check connection.",
-      "language-not-supported": "Language not supported on this device."
-    },
-    presets: [
+    htmlLang:"en",speechLang:"en-US",aiLang:"English",spaceSep:true,
+    title:"VERDICT AI — The Relationship Courtroom",subtitle:"Relationship Courtroom",
+    soundOn:"🔊 Sound ON",soundOff:"🔇 Muted",
+    secPresets:"Quick Fight Presets",secJudges:"Select Judge",secStatements:"Statements",
+    defP1:"Boyfriend",defP2:"Girlfriend",placeholder:"State your side of the argument...",
+    voiceBtn:"🎙️ Voice",stopBtn:"⏹ Stop",judgeBtn:"⚖️ DELIVER VERDICT",
+    loadingTitle:"Court in Session...",
+    loadingSteps:["Analyzing excuses & emotional damage","Cross-examining both stories...","Finalizing fault score...","Preparing your official verdict..."],
+    lockBadge:"VERDICT READY",paywallTitle:"Who's Actually Wrong?",
+    paywallSub:"Our AI Judge has calculated the exact fault percentage, charges, and makeup penalty.",
+    unlockBtn:"🔓 UNLOCK VERDICT ($1.99)",shareBtn:"📸 Save Story Card",resetBtn:"🔄 New Case",
+    stampFmt:g=>`${g.toUpperCase()} — GUILTY`,penTargetFmt:pt=>`PENALTY FOR ${pt.toUpperCase()}`,
+    canvasGuiltyFmt:g=>`${g.toUpperCase()} IS GUILTY`,canvasPenaltyLabel:"MAKEUP PENALTY",
+    errEmpty:"Please enter both sides of the argument.",
+    errBusy:"The courtroom is busy right now. Please wait a moment and tap DELIVER VERDICT again.",
+    errGeneric:"Could not deliver the verdict right now. Please try again in a moment.",
+    micUnsupported:"Voice recognition not supported here. Use your keyboard mic.",
+    micListening:"Listening… speak now",micAdded:"✅ Added",
+    micNoMatch:"Could not recognize speech. Please try again.",
+    micNoText:"No text captured. You can also use your keyboard mic.",
+    micStartErr:"Start error: ",micErrPrefix:"Voice error: ",
+    micErrors:{"not-allowed":"Mic blocked. Allow Microphone in Safari Settings.","service-not-allowed":"Speech service blocked. Enable Dictation in iOS Settings.","no-speech":"No speech heard. Please try again.","audio-capture":"Microphone unavailable or busy.","network":"Network error. Check connection.","language-not-supported":"Language not supported on this device."},
+    presets:[
       {label:"🎮 Gaming vs Venting",p1:"Boyfriend",p2:"Girlfriend",t1:"It was my only free hour to play with the boys. I was literally saying 'yeah, that sucks' while she talked, I wasn't ignoring her.",t2:"I had the worst day at work and tried to vent, and he didn't look away from his screen once. He just gave robotic 'uh-huh' replies."},
       {label:"📱 Left on Read",p1:"Boyfriend",p2:"Girlfriend",t1:"I opened her text at work, got pulled into a meeting, and forgot to reply for 4 hours. It's not that deep.",t2:"He left me on read for 4 hours while posting on his Instagram story. It takes 3 seconds to text back."},
       {label:"🍔 What's for Dinner",p1:"Boyfriend",p2:"Girlfriend",t1:"She said 'I don't care, you pick' so I suggested 5 restaurants and she vetoed every single one of them.",t2:"I just wanted him to pick somewhere nice without making me feel like I'm being difficult. He only listed fast food."},
       {label:"❤️ Liked Ex's Photo",p1:"Boyfriend",p2:"Girlfriend",t1:"It was a group photo from college that popped up on my feed. I double-tapped without thinking. Zero feelings involved.",t2:"Out of millions of posts on Instagram, he just happened to like his ex's bikini pic from 3 weeks ago? Be serious."}
     ],
-    judges: [
+    judges:[
       {id:"roast",name:"💅 Savage Bestie",desc:"Brutal TikTok-ready roasts"},
       {id:"strict",name:"⚖️ Supreme Judge",desc:"Cold, logical courtroom order"},
       {id:"counselor",name:"🕊️ Calm Therapist",desc:"Empathetic & balanced"},
@@ -223,65 +143,35 @@ const I18N = {
     ]
   },
   ja: {
-    htmlLang: "ja",
-    speechLang: "ja-JP",
-    aiLang: "Japanese",
-    spaceSep: false,
-    title: "VERDICT AI — カップル・人間関係AI法廷",
-    subtitle: "カップル・人間関係AI法廷",
-    soundOn: "🔊 効果音 ON",
-    soundOff: "🔇 ミュート",
-    secPresets: "よくある喧嘩プリセット",
-    secJudges: "裁判官を選ぶ",
-    secStatements: "双方の言い分",
-    defP1: "彼氏",
-    defP2: "彼女",
-    placeholder: "自分の言い分を入力してください…",
-    voiceBtn: "🎙️ 音声",
-    stopBtn: "⏹ 停止",
-    judgeBtn: "⚖️ 判決を下す",
-    loadingTitle: "開廷中…",
-    loadingSteps: [
-      "言い分を精査しています…",
-      "双方の主張を突き合わせています…",
-      "過失割合とペナルティを計算中…",
-      "まもなく判決が出ます…"
-    ],
-    lockBadge: "判決が確定しました",
-    paywallTitle: "本当に悪いのはどっち？",
-    paywallSub: "AI裁判官が過失割合・罪状・仲直りペナルティを算出しました。",
-    unlockBtn: "🔓 判決を見る ($1.99)",
-    shareBtn: "📸 結果カードを保存",
-    resetBtn: "🔄 新しい相談",
-    stampFmt: g => `${g} — 有罪`,
-    penTargetFmt: pt => `${pt}への仲直りペナルティ`,
-    canvasGuiltyFmt: g => `${g} が有罪`,
-    canvasPenaltyLabel: "仲直りペナルティ",
-    errEmpty: "2人分の言い分を入力してください。",
-    errBusy: "ただいま法廷が混み合っています。少し待ってから、もう一度「判決を下す」を押してください。",
-    errGeneric: "判決の作成中にエラーが起きました。少し待ってからもう一度お試しください。",
-    micUnsupported: "このブラウザは音声認識非対応です。入力欄をタップしキーボードのマイクキーを使ってください。",
-    micListening: "聞き取り中… 話してください",
-    micAdded: "✅ 入力しました",
-    micNoMatch: "認識できませんでした。ゆっくり話してみてください。",
-    micNoText: "文字に変換されませんでした。キーボードのマイクキーでも音声入力できます。",
-    micStartErr: "起動エラー: ",
-    micErrPrefix: "音声エラー: ",
-    micErrors: {
-      "not-allowed": "マイクが許可されていません。設定→Safari→マイクを「許可」にしてください。",
-      "service-not-allowed": "音声入力が制限されています。設定→一般→キーボード→音声入力を有効にしてください。",
-      "no-speech": "音声が聞き取れませんでした。もう一度話してください。",
-      "audio-capture": "マイクを使用できません。他アプリを閉じて確認してください。",
-      "network": "通信エラーで音声認識に失敗しました。電波状況を確認してください。",
-      "language-not-supported": "この端末では日本語の音声認識に非対応です。"
-    },
-    presets: [
+    htmlLang:"ja",speechLang:"ja-JP",aiLang:"Japanese",spaceSep:false,
+    title:"VERDICT AI — カップル・人間関係AI法廷",subtitle:"カップル・人間関係AI法廷",
+    soundOn:"🔊 効果音 ON",soundOff:"🔇 ミュート",
+    secPresets:"よくある喧嘩プリセット",secJudges:"裁判官を選ぶ",secStatements:"双方の言い分",
+    defP1:"彼氏",defP2:"彼女",placeholder:"自分の言い分を入力してください…",
+    voiceBtn:"🎙️ 音声",stopBtn:"⏹ 停止",judgeBtn:"⚖️ 判決を下す",
+    loadingTitle:"開廷中…",
+    loadingSteps:["言い分を精査しています…","双方の主張を突き合わせています…","過失割合とペナルティを計算中…","まもなく判決が出ます…"],
+    lockBadge:"判決が確定しました",paywallTitle:"本当に悪いのはどっち？",
+    paywallSub:"AI裁判官が過失割合・罪状・仲直りペナルティを算出しました。",
+    unlockBtn:"🔓 判決を見る ($1.99)",shareBtn:"📸 結果カードを保存",resetBtn:"🔄 新しい相談",
+    stampFmt:g=>`${g} — 有罪`,penTargetFmt:pt=>`${pt}への仲直りペナルティ`,
+    canvasGuiltyFmt:g=>`${g} が有罪`,canvasPenaltyLabel:"仲直りペナルティ",
+    errEmpty:"2人分の言い分を入力してください。",
+    errBusy:"ただいま法廷が混み合っています。少し待ってから、もう一度「判決を下す」を押してください。",
+    errGeneric:"判決の作成中にエラーが起きました。少し待ってからもう一度お試しください。",
+    micUnsupported:"このブラウザは音声認識非対応です。入力欄をタップしキーボードのマイクキーを使ってください。",
+    micListening:"聞き取り中… 話してください",micAdded:"✅ 入力しました",
+    micNoMatch:"認識できませんでした。ゆっくり話してみてください。",
+    micNoText:"文字に変換されませんでした。キーボードのマイクキーでも音声入力できます。",
+    micStartErr:"起動エラー: ",micErrPrefix:"音声エラー: ",
+    micErrors:{"not-allowed":"マイクが許可されていません。設定→Safari→マイクを「許可」にしてください。","service-not-allowed":"音声入力が制限されています。設定→一般→キーボード→音声入力を有効にしてください。","no-speech":"音声が聞き取れませんでした。もう一度話してください。","audio-capture":"マイクを使用できません。他アプリを閉じて確認してください。","network":"通信エラーで音声認識に失敗しました。電波状況を確認してください。","language-not-supported":"この端末では日本語の音声認識に非対応です。"},
+    presets:[
       {label:"🎮 ゲーム vs 愚痴",p1:"彼氏",p2:"彼女",t1:"友達とゲームできる唯一の1時間だった。話しかけられたときも「それは大変だったね」って相槌は打ってたし、無視してない。",t2:"仕事で最悪な一日で話を聞いてほしかったのに、画面から一度も目を離さず「ふーん」「そっか」と適当な返事ばかりされた。"},
       {label:"📱 既読スルー",p1:"彼氏",p2:"彼女",t1:"仕事の合間にLINEを開いた直後に会議に呼ばれて、4時間返信を忘れてただけ。深い意味なんてない。",t2:"4時間も既読スルーしてるくせに、その間にインスタのストーリーは更新してた。返信なんて3秒でできるでしょ。"},
       {label:"🍔 夕飯どうする問題",p1:"彼氏",p2:"彼女",t1:"「何でもいいよ、決めて」って言われたからお店を5軒提案したのに、全部却下された。",t2:"ワガママだと思われずに、ちょっといいお店を選んでほしかっただけ。挙げてきたのがファストフードばっかりだった。"},
       {label:"❤️ 元カノの投稿にいいね",p1:"彼氏",p2:"彼女",t1:"大学の集合写真が流れてきたから何も考えずにダブルタップしただけ。未練とか一切ない。",t2:"インスタの何百万もの投稿の中から、よりによって元カノの3週間前の水着写真にいいねする？さすがに無理がある。"}
     ],
-    judges: [
+    judges:[
       {id:"roast",name:"💅 毒舌親友",desc:"SNS映え必至の容赦ないツッコミ"},
       {id:"strict",name:"⚖️ 最高裁判事",desc:"冷静かつ論理的な法廷判決"},
       {id:"counselor",name:"🕊️ 穏やかセラピスト",desc:"共感とバランス重視のジャッジ"},
@@ -289,65 +179,35 @@ const I18N = {
     ]
   },
   ko: {
-    htmlLang: "ko",
-    speechLang: "ko-KR",
-    aiLang: "Korean",
-    spaceSep: true,
-    title: "VERDICT AI — 커플·인간관계 AI 법정",
-    subtitle: "커플·인간관계 AI 법정",
-    soundOn: "🔊 효과음 ON",
-    soundOff: "🔇 음소거",
-    secPresets: "단골 싸움 프리셋",
-    secJudges: "판사 선택",
-    secStatements: "양측 입장",
-    defP1: "남자친구",
-    defP2: "여자친구",
-    placeholder: "본인의 입장을 입력해 주세요…",
-    voiceBtn: "🎙️ 음성",
-    stopBtn: "⏹ 중지",
-    judgeBtn: "⚖️ 판결 내리기",
-    loadingTitle: "재판 진행 중…",
-    loadingSteps: [
-      "양측의 변명과 상처를 분석 중…",
-      "두 사람의 진술을 대조하고 있습니다…",
-      "과실 비율과 벌칙을 계산 중…",
-      "곧 공식 판결이 나옵니다…"
-    ],
-    lockBadge: "판결 완료",
-    paywallTitle: "진짜 잘못한 사람은 누구?",
-    paywallSub: "AI 판사가 정확한 과실 비율, 죄목, 화해 벌칙을 계산했습니다.",
-    unlockBtn: "🔓 판결 확인하기 ($1.99)",
-    shareBtn: "📸 결과 카드 저장",
-    resetBtn: "🔄 새 사건",
-    stampFmt: g => `${g} — 유죄`,
-    penTargetFmt: pt => `${pt}의 화해 벌칙`,
-    canvasGuiltyFmt: g => `${g} 유죄`,
-    canvasPenaltyLabel: "화해 벌칙",
-    errEmpty: "두 사람의 입장을 모두 입력해 주세요.",
-    errBusy: "현재 법정이 혼잡합니다. 잠시 후 다시 '판결 내리기'를 눌러 주세요.",
-    errGeneric: "판결을 생성하는 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.",
-    micUnsupported: "이 브라우저는 음성 인식을 지원하지 않습니다. 키보드 마이크를 사용해 주세요.",
-    micListening: "듣는 중… 지금 말씀해 주세요",
-    micAdded: "✅ 입력 완료",
-    micNoMatch: "음성을 인식하지 못했습니다. 천천히 다시 말씀해 주세요.",
-    micNoText: "텍스트로 변환되지 않았습니다. 키보드 마이크도 사용할 수 있습니다.",
-    micStartErr: "시작 오류: ",
-    micErrPrefix: "음성 오류: ",
-    micErrors: {
-      "not-allowed": "마이크 권한이 차단되어 있습니다. 브라우저 설정에서 마이크를 허용해 주세요.",
-      "service-not-allowed": "음성 입력이 제한되어 있습니다. 기기 설정에서 받아쓰기를 켜 주세요.",
-      "no-speech": "음성이 감지되지 않았습니다. 다시 말씀해 주세요.",
-      "audio-capture": "마이크를 사용할 수 없습니다. 다른 앱을 닫고 확인해 주세요.",
-      "network": "네트워크 오류로 음성 인식에 실패했습니다.",
-      "language-not-supported": "이 기기에서는 한국어 음성 인식을 지원하지 않습니다."
-    },
-    presets: [
+    htmlLang:"ko",speechLang:"ko-KR",aiLang:"Korean",spaceSep:true,
+    title:"VERDICT AI — 커플·인간관계 AI 법정",subtitle:"커플·인간관계 AI 법정",
+    soundOn:"🔊 효과음 ON",soundOff:"🔇 음소거",
+    secPresets:"단골 싸움 프리셋",secJudges:"판사 선택",secStatements:"양측 입장",
+    defP1:"남자친구",defP2:"여자친구",placeholder:"본인의 입장을 입력해 주세요…",
+    voiceBtn:"🎙️ 음성",stopBtn:"⏹ 중지",judgeBtn:"⚖️ 판결 내리기",
+    loadingTitle:"재판 진행 중…",
+    loadingSteps:["양측의 변명과 상처를 분석 중…","두 사람의 진술을 대조하고 있습니다…","과실 비율과 벌칙을 계산 중…","곧 공식 판결이 나옵니다…"],
+    lockBadge:"판결 완료",paywallTitle:"진짜 잘못한 사람은 누구?",
+    paywallSub:"AI 판사가 정확한 과실 비율, 죄목, 화해 벌칙을 계산했습니다.",
+    unlockBtn:"🔓 판결 확인하기 ($1.99)",shareBtn:"📸 결과 카드 저장",resetBtn:"🔄 새 사건",
+    stampFmt:g=>`${g} — 유죄`,penTargetFmt:pt=>`${pt}의 화해 벌칙`,
+    canvasGuiltyFmt:g=>`${g} 유죄`,canvasPenaltyLabel:"화해 벌칙",
+    errEmpty:"두 사람의 입장을 모두 입력해 주세요.",
+    errBusy:"현재 법정이 혼잡합니다. 잠시 후 다시 '판결 내리기'를 눌러 주세요.",
+    errGeneric:"판결을 생성하는 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.",
+    micUnsupported:"이 브라우저는 음성 인식을 지원하지 않습니다. 키보드 마이크를 사용해 주세요.",
+    micListening:"듣는 중… 지금 말씀해 주세요",micAdded:"✅ 입력 완료",
+    micNoMatch:"음성을 인식하지 못했습니다. 천천히 다시 말씀해 주세요.",
+    micNoText:"텍스트로 변환되지 않았습니다. 키보드 마이크도 사용할 수 있습니다.",
+    micStartErr:"시작 오류: ",micErrPrefix:"음성 오류: ",
+    micErrors:{"not-allowed":"마이크 권한이 차단되어 있습니다. 브라우저 설정에서 마이크를 허용해 주세요.","service-not-allowed":"음성 입력이 제한되어 있습니다. 기기 설정에서 받아쓰기를 켜 주세요.","no-speech":"음성이 감지되지 않았습니다. 다시 말씀해 주세요.","audio-capture":"마이크를 사용할 수 없습니다. 다른 앱을 닫고 확인해 주세요.","network":"네트워크 오류로 음성 인식에 실패했습니다.","language-not-supported":"이 기기에서는 한국어 음성 인식을 지원하지 않습니다."},
+    presets:[
       {label:"🎮 게임 vs 하소연",p1:"남자친구",p2:"여자친구",t1:"친구들이랑 게임할 수 있는 유일한 1시간이었어. 얘기할 때 '진짜 힘들었겠다'고 대답도 했는데 무시한 건 아니잖아.",t2:"회사에서 최악의 하루를 보내고 하소연하는데 화면에서 눈을 한 번도 안 떼고 영혼 없이 '응, 그렇구나'만 반복했어."},
       {label:"📱 읽씹 논란",p1:"남자친구",p2:"여자친구",t1:"직장에서 메시지 보자마자 회의에 불려 가서 4시간 동안 답장을 깜빡했을 뿐이야. 별 뜻 없었어.",t2:"내 카톡은 4시간째 읽씹하면서 그 사이에 인스타 스토리는 올렸더라. 답장하는 데 3초도 안 걸려."},
       {label:"🍔 저녁 메뉴 전쟁",p1:"남자친구",p2:"여자친구",t1:"'아무거나 네가 골라'라고 해서 식당 5곳을 말했는데 하나도 빠짐없이 다 거절했어.",t2:"까다로워 보이지 않으면서 괜찮은 곳을 골라주길 바랐을 뿐인데, 패스트푸드만 줄줄이 말하잖아."},
       {label:"❤️ 전 여친 사진 좋아요",p1:"남자친구",p2:"여자친구",t1:"대학 단체 사진이 피드에 떠서 아무 생각 없이 더블탭한 거야. 미련 같은 건 전혀 없어.",t2:"인스타에 게시물이 수백만 개인데 하필 3주 전에 올라온 전 여친 비키니 사진에 좋아요를 눌러? 말이 돼?"}
     ],
-    judges: [
+    judges:[
       {id:"roast",name:"💅 팩폭 찐친",desc:"SNS 각 제대로 나오는 매운맛 팩폭"},
       {id:"strict",name:"⚖️ 대법관",desc:"냉정하고 논리적인 법정 판결"},
       {id:"counselor",name:"🕊️ 차분한 상담사",desc:"공감과 균형 중심의 따뜻한 판결"},
@@ -355,65 +215,35 @@ const I18N = {
     ]
   },
   zh: {
-    htmlLang: "zh-CN",
-    speechLang: "zh-CN",
-    aiLang: "Simplified Chinese",
-    spaceSep: false,
-    title: "VERDICT AI — 情侣与人际关系 AI 法庭",
-    subtitle: "情侣与人际关系 AI 法庭",
-    soundOn: "🔊 音效 开启",
-    soundOff: "🔇 已静音",
-    secPresets: "常见吵架预设",
-    secJudges: "选择法官",
-    secStatements: "双方陈述",
-    defP1: "男朋友",
-    defP2: "女朋友",
-    placeholder: "请输入你的理由和经过…",
-    voiceBtn: "🎙️ 语音",
-    stopBtn: "⏹ 停止",
-    judgeBtn: "⚖️ 立即宣判",
-    loadingTitle: "正在开庭…",
-    loadingSteps: [
-      "正在分析借口与情绪伤害…",
-      "正在交叉比对双方说辞…",
-      "正在计算过错比例与惩罚…",
-      "正式裁决即将出炉…"
-    ],
-    lockBadge: "裁决已出炉",
-    paywallTitle: "到底是谁的错？",
-    paywallSub: "AI 法官已计算出精确的过错比例、罪名与和好惩罚。",
-    unlockBtn: "🔓 解锁完整裁决 ($1.99)",
-    shareBtn: "📸 保存裁决卡片",
-    resetBtn: "🔄 新的案件",
-    stampFmt: g => `${g} — 有罪`,
-    penTargetFmt: pt => `给 ${pt} 的和好惩罚`,
-    canvasGuiltyFmt: g => `${g} 有罪`,
-    canvasPenaltyLabel: "和好惩罚",
-    errEmpty: "请输入双方的理由。",
-    errBusy: "目前法庭繁忙，请稍等片刻后再次点击“立即宣判”。",
-    errGeneric: "生成裁决时出现错误，请稍后再试。",
-    micUnsupported: "当前浏览器不支持语音识别，请使用输入法自带的语音键盘。",
-    micListening: "正在聆听… 请说话",
-    micAdded: "✅ 已输入",
-    micNoMatch: "未能识别语音，请放慢语速重试。",
-    micNoText: "未识别到文字，也可以使用键盘上的语音键输入。",
-    micStartErr: "启动失败：",
-    micErrPrefix: "语音错误：",
-    micErrors: {
-      "not-allowed": "麦克风权限被拒绝，请在浏览器设置中允许访问麦克风。",
-      "service-not-allowed": "语音输入受限，请在系统设置中开启听写功能。",
-      "no-speech": "未检测到声音，请再说一次。",
-      "audio-capture": "无法使用麦克风，请关闭其他占用应用后重试。",
-      "network": "网络错误导致语音识别失败，请检查网络连接。",
-      "language-not-supported": "当前设备不支持中文语音识别。"
-    },
-    presets: [
+    htmlLang:"zh-CN",speechLang:"zh-CN",aiLang:"Simplified Chinese",spaceSep:false,
+    title:"VERDICT AI — 情侣与人际关系 AI 法庭",subtitle:"情侣与人际关系 AI 法庭",
+    soundOn:"🔊 音效 开启",soundOff:"🔇 已静音",
+    secPresets:"常见吵架预设",secJudges:"选择法官",secStatements:"双方陈述",
+    defP1:"男朋友",defP2:"女朋友",placeholder:"请输入你的理由和经过…",
+    voiceBtn:"🎙️ 语音",stopBtn:"⏹ 停止",judgeBtn:"⚖️ 立即宣判",
+    loadingTitle:"正在开庭…",
+    loadingSteps:["正在分析借口与情绪伤害…","正在交叉比对双方说辞…","正在计算过错比例与惩罚…","正式裁决即将出炉…"],
+    lockBadge:"裁决已出炉",paywallTitle:"到底是谁的错？",
+    paywallSub:"AI 法官已计算出精确的过错比例、罪名与和好惩罚。",
+    unlockBtn:"🔓 解锁完整裁决 ($1.99)",shareBtn:"📸 保存裁决卡片",resetBtn:"🔄 新的案件",
+    stampFmt:g=>`${g} — 有罪`,penTargetFmt:pt=>`给 ${pt} 的和好惩罚`,
+    canvasGuiltyFmt:g=>`${g} 有罪`,canvasPenaltyLabel:"和好惩罚",
+    errEmpty:"请输入双方的理由。",
+    errBusy:"目前法庭繁忙，请稍等片刻后再次点击“立即宣判”。",
+    errGeneric:"生成裁决时出现错误，请稍后再试。",
+    micUnsupported:"当前浏览器不支持语音识别，请使用输入法自带的语音键盘。",
+    micListening:"正在聆听… 请说话",micAdded:"✅ 已输入",
+    micNoMatch:"未能识别语音，请放慢语速重试。",
+    micNoText:"未识别到文字，也可以使用键盘上的语音键输入。",
+    micStartErr:"启动失败：",micErrPrefix:"语音错误：",
+    micErrors:{"not-allowed":"麦克风权限被拒绝，请在浏览器设置中允许访问麦克风。","service-not-allowed":"语音输入受限，请在系统设置中开启听写功能。","no-speech":"未检测到声音，请再说一次。","audio-capture":"无法使用麦克风，请关闭其他占用应用后重试。","network":"网络错误导致语音识别失败，请检查网络连接。","language-not-supported":"当前设备不支持中文语音识别。"},
+    presets:[
       {label:"🎮 打游戏 vs 倾诉",p1:"男朋友",p2:"女朋友",t1:"那是我唯一能和兄弟开黑的一小时。她说话时我一直有回“是挺烦的”，我根本没有无视她。",t2:"我上班受了一肚子气想找他倾诉，结果他眼睛一直死盯屏幕，只像机器人一样敷衍地回“嗯嗯”“哦哦”。"},
       {label:"📱 已读不回",p1:"男朋友",p2:"女朋友",t1:"上班时刚点开她的消息就被拉去开会，忙完忘了回，过了4小时而已，真没那么严重。",t2:"他已读不回我整整4个小时，中间却发了动态。回条消息明明只要3秒钟。"},
       {label:"🍔 晚饭吃什么",p1:"男朋友",p2:"女朋友",t1:"她说“随便，你定就行”，结果我提了5家餐厅，她每一家都否决了。",t2:"我只是想让他认真选一家氛围好点的店，别显得我很挑剔，结果他报的全是快餐。"},
       {label:"❤️ 给前任点赞",p1:"男朋友",p2:"女朋友",t1:"刷到大学同学的合照顺手双击了一下，完全没过脑子，真的一点想法都没有。",t2:"平台上有几百万条动态，他偏偏手滑点赞了前任三周前的泳装照？说出来谁信啊。"}
     ],
-    judges: [
+    judges:[
       {id:"roast",name:"💅 毒舌闺蜜",desc:"爆款短视频级犀利吐槽"},
       {id:"strict",name:"⚖️ 最高法官",desc:"冷静理性的法庭裁决"},
       {id:"counselor",name:"🕊️ 温和咨询师",desc:"共情与平衡的理性调解"},
@@ -421,10 +251,8 @@ const I18N = {
     ]
   }
 };
-
 const DEFAULT_P1S = Object.values(I18N).map(x => x.defP1);
 const DEFAULT_P2S = Object.values(I18N).map(x => x.defP2);
-
 function detectInitialLang(){
   const nav = (navigator.language || "en").toLowerCase();
   if(nav.startsWith("ja")) return "ja";
@@ -432,33 +260,21 @@ function detectInitialLang(){
   if(nav.startsWith("zh")) return "zh";
   return "en";
 }
-
-let currentLang = detectInitialLang();
-let soundOn = true, selectedJudge = "roast", activePresetIdx = null;
-let currentVerdict = null, currentMeta = null;
-let activeRec = null, activeBtn = null;
-
+let currentLang = detectInitialLang(), soundOn = true, selectedJudge = "roast", activePresetIdx = null;
+let currentVerdict = null, currentMeta = null, activeRec = null, activeBtn = null;
 const L = () => I18N[currentLang] || I18N.en;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 function scrollTopNow(){window.scrollTo(0,0);setTimeout(()=>window.scrollTo(0,0),60);}
 function showFormError(msg){const el=document.getElementById("formError");el.textContent=msg||"";el.classList.toggle("show",!!msg);}
-function isRetryable(status,msg){
-  if([408,429,500,502,503,504].includes(status))return true;
-  return /high demand|overload|temporar|try again|unavailable|resource_exhausted|rate|busy|timeout|failed to fetch|network|quota/i.test(msg||"");
-}
-
-const AudioCtx = window.AudioContext || window.webkitAudioContext;
-let actx = null;
+function isRetryable(status,msg){return [408,429,500,502,503,504].includes(status)||/high demand|overload|temporar|try again|unavailable|resource_exhausted|rate|busy|timeout|failed to fetch|network|quota/i.test(msg||"");}
+const AudioCtx = window.AudioContext || window.webkitAudioContext; let actx = null;
 function getCtx(){if(!AudioCtx)return null;if(!actx)actx=new AudioCtx();if(actx.state==="suspended")actx.resume().catch(()=>{});return actx;}
 function playGavel(){if(!soundOn)return;try{const ctx=getCtx();if(!ctx)return;const now=ctx.currentTime,osc=ctx.createOscillator(),g=ctx.createGain();osc.type="triangle";osc.frequency.setValueAtTime(160,now);osc.frequency.exponentialRampToValueAtTime(42,now+0.14);g.gain.setValueAtTime(0.7,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.22);osc.connect(g);g.connect(ctx.destination);osc.start(now);osc.stop(now+0.23);}catch(_){}}
 function playUnlock(){if(!soundOn)return;try{const ctx=getCtx();if(!ctx)return;const now=ctx.currentTime;[329.63,415.30,493.88,659.25].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0.001,now+i*0.05);g.gain.linearRampToValueAtTime(0.14,now+i*0.05+0.03);g.gain.exponentialRampToValueAtTime(0.001,now+i*0.05+0.6);o.connect(g);g.connect(ctx.destination);o.start(now+i*0.05);o.stop(now+i*0.05+0.65);});}catch(_){}}
-
 function renderPresets(){
-  const presetList = document.getElementById("presetList");
-  presetList.innerHTML = "";
+  const presetList = document.getElementById("presetList"); presetList.innerHTML = "";
   L().presets.forEach((p, idx) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
+    const btn = document.createElement("button"); btn.type = "button";
     btn.className = "preset-chip" + (idx === activePresetIdx ? " active" : "");
     btn.textContent = p.label;
     btn.onclick = () => {
@@ -474,13 +290,10 @@ function renderPresets(){
     presetList.appendChild(btn);
   });
 }
-
 function renderJudges(){
-  const judgeList = document.getElementById("judgeList");
-  judgeList.innerHTML = "";
+  const judgeList = document.getElementById("judgeList"); judgeList.innerHTML = "";
   L().judges.forEach(j => {
-    const card = document.createElement("button");
-    card.type = "button";
+    const card = document.createElement("button"); card.type = "button";
     card.className = "judge-card" + (j.id === selectedJudge ? " active" : "");
     card.innerHTML = `<div class="judge-name">${j.name}</div><div class="judge-desc">${j.desc}</div>`;
     card.onclick = () => {
@@ -491,52 +304,34 @@ function renderJudges(){
     judgeList.appendChild(card);
   });
 }
-
-function updateSoundBtn(){
-  document.getElementById("soundToggle").textContent = soundOn ? L().soundOn : L().soundOff;
-}
-
+function updateSoundBtn(){document.getElementById("soundToggle").textContent = soundOn ? L().soundOn : L().soundOff;}
 function applyLanguage(newLang, prevLang){
   const oldL = I18N[prevLang] || I18N[currentLang];
   currentLang = I18N[newLang] ? newLang : "en";
   const cur = L();
-
   document.documentElement.lang = cur.htmlLang;
   document.title = cur.title;
   document.getElementById("langSelect").value = currentLang;
   document.getElementById("brandSub").textContent = cur.subtitle;
   updateSoundBtn();
-
   document.getElementById("secPresets").textContent = cur.secPresets;
   document.getElementById("secJudges").textContent = cur.secJudges;
   document.getElementById("secStatements").textContent = cur.secStatements;
-
-  const p1NameEl = document.getElementById("p1Name");
-  const p2NameEl = document.getElementById("p2Name");
-  const p1TextEl = document.getElementById("p1Text");
-  const p2TextEl = document.getElementById("p2Text");
-
+  const p1NameEl = document.getElementById("p1Name"), p2NameEl = document.getElementById("p2Name");
+  const p1TextEl = document.getElementById("p1Text"), p2TextEl = document.getElementById("p2Text");
   if(activePresetIdx !== null && oldL && oldL.presets[activePresetIdx]){
-    const oldP = oldL.presets[activePresetIdx];
-    const newP = cur.presets[activePresetIdx];
+    const oldP = oldL.presets[activePresetIdx], newP = cur.presets[activePresetIdx];
     if(p1TextEl.value === oldP.t1 && p2TextEl.value === oldP.t2){
-      p1NameEl.value = newP.p1;
-      p2NameEl.value = newP.p2;
-      p1TextEl.value = newP.t1;
-      p2TextEl.value = newP.t2;
+      p1NameEl.value = newP.p1; p2NameEl.value = newP.p2;
+      p1TextEl.value = newP.t1; p2TextEl.value = newP.t2;
     }
   }
   if(!p1NameEl.value.trim() || DEFAULT_P1S.includes(p1NameEl.value.trim())) p1NameEl.value = cur.defP1;
   if(!p2NameEl.value.trim() || DEFAULT_P2S.includes(p2NameEl.value.trim())) p2NameEl.value = cur.defP2;
-
-  p1TextEl.placeholder = cur.placeholder;
-  p2TextEl.placeholder = cur.placeholder;
-
-  const mic1 = document.getElementById("mic1");
-  const mic2 = document.getElementById("mic2");
+  p1TextEl.placeholder = cur.placeholder; p2TextEl.placeholder = cur.placeholder;
+  const mic1 = document.getElementById("mic1"), mic2 = document.getElementById("mic2");
   if(activeBtn !== mic1) mic1.textContent = cur.voiceBtn;
   if(activeBtn !== mic2) mic2.textContent = cur.voiceBtn;
-
   document.getElementById("judgeBtn").textContent = cur.judgeBtn;
   document.getElementById("lockBadge").textContent = cur.lockBadge;
   document.getElementById("paywallTitle").textContent = cur.paywallTitle;
@@ -546,32 +341,20 @@ function applyLanguage(newLang, prevLang){
   document.getElementById("resetBtn").textContent = cur.resetBtn;
   document.getElementById("loadingTitle").textContent = cur.loadingTitle;
   document.getElementById("loadingSub").textContent = cur.loadingSteps[0];
-
-  renderPresets();
-  renderJudges();
-  showFormError("");
+  renderPresets(); renderJudges(); showFormError("");
 }
-
-document.getElementById("soundToggle").onclick = () => {
-  soundOn = !soundOn;
-  updateSoundBtn();
-};
-
+document.getElementById("soundToggle").onclick = () => {soundOn = !soundOn; updateSoundBtn();};
 const langSelect = document.getElementById("langSelect");
-langSelect.onchange = e => {
-  if(activeRec){activeRec._sw = true;try{activeRec.stop();}catch(_){}}
-  const prev = currentLang;
-  applyLanguage(e.target.value, prev);
-};
-
+function onLangChange(e){if(activeRec){activeRec._sw=true;try{activeRec.stop();}catch(_){}}const prev=currentLang;applyLanguage(e.target.value,prev);}
+langSelect.addEventListener("change", onLangChange);
+langSelect.addEventListener("input", onLangChange);
 applyLanguage(currentLang, currentLang);
-
 function resetMicBtn(b){b.classList.remove("recording");b.textContent=L().voiceBtn;}
 function setMicStatus(el,msg,type){el.textContent=msg||"";el.className="mic-status"+(msg?" show":"")+(type?" "+type:"");}
 function setupMic(btnId,targetId,statusId){
   const btn=document.getElementById(btnId),st=document.getElementById(statusId);
   btn.onclick=()=>{
-    const cur = L();
+    const cur=L();
     if(activeRec&&activeBtn===btn){try{activeRec.stop();}catch(_){}return;}
     if(activeRec){activeRec._sw=true;try{activeRec.stop();}catch(_){}if(activeBtn)resetMicBtn(activeBtn);activeRec=null;activeBtn=null;}
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -585,10 +368,7 @@ function setupMic(btnId,targetId,statusId){
       if(fin){gotFinal=true;const a=document.getElementById(targetId),sep=cur.spaceSep&&a.value&&!a.value.endsWith(" ")?" ":"";a.value=a.value+sep+fin.trim();setMicStatus(st,cur.micAdded,"live");}
       else if(mid){setMicStatus(st,"…"+mid,"live");}
     };
-    rec.onerror=e=>{
-      if(e.error==="aborted")return;hadErr=true;
-      setMicStatus(st,cur.micErrors[e.error]||(cur.micErrPrefix+e.error),"err");
-    };
+    rec.onerror=e=>{if(e.error==="aborted")return;hadErr=true;setMicStatus(st,cur.micErrors[e.error]||(cur.micErrPrefix+e.error),"err");};
     rec.onnomatch=()=>{hadErr=true;setMicStatus(st,cur.micNoMatch,"err");};
     rec.onend=()=>{
       resetMicBtn(btn);if(activeRec===rec){activeRec=null;activeBtn=null;}
@@ -599,13 +379,136 @@ function setupMic(btnId,targetId,statusId){
     try{rec.start();}catch(err){hadErr=true;resetMicBtn(btn);activeRec=null;activeBtn=null;setMicStatus(st,cur.micStartErr+(err.message||err),"err");}
   };
 }
-setupMic("mic1","p1Text","micStatus1");
-setupMic("mic2","p2Text","micStatus2");
-
+setupMic("mic1","p1Text","micStatus1");setupMic("mic2","p2Text","micStatus2");
 const judgeBtn = document.getElementById("judgeBtn");
 judgeBtn.onclick = async () => {
   const cur = L();
   const p1Name = document.getElementById("p1Name").value.trim() || cur.defP1;
   const p2Name = document.getElementById("p2Name").value.trim() || cur.defP2;
   const p1Text = document.getElementById("p1Text").value.trim();
-  const p2Text = document.getElementById
+  const p2Text = document.getElementById("p2Text").value.trim();
+  if(!p1Text || !p2Text){showFormError(cur.errEmpty);return;}
+  showFormError("");judgeBtn.disabled = true;
+  const overlay = document.getElementById("loadingOverlay"), subEl = document.getElementById("loadingSub"), steps = cur.loadingSteps;
+  let stepIdx = 0; subEl.textContent = steps[0];
+  const stepTimer = setInterval(() => {stepIdx = (stepIdx + 1) % steps.length; subEl.textContent = steps[stepIdx];}, 2600);
+  overlay.classList.add("show"); playGavel(); setTimeout(playGavel, 350);
+  const sysPrompt = `You are VERDICT AI, the world's sharpest, funniest relationship judge. Tone mode: ${selectedJudge}. Rules: 1. Write ALL JSON text values naturally in ${cur.aiLang}. 2. Be fair, witty, and TikTok-shareable. Never encourage breaking up. 3. Fault percentages MUST be integers adding up to 100, never 50/50. 4. Output ONLY valid JSON matching: {"verdict_title":"Punchy headline under 45 chars","p1_fault":75,"p2_fault":25,"guilty_name":"Name of person with higher fault","p1_charge":"Funny 3-5 word charge","p2_charge":"Funny 3-5 word charge","reasoning":"Sharp 2-3 sentence verdict explanation","penalty_target":"Name of guilty party","penalty_mission":"Specific, cute, low-cost makeup mission to do today","share_quote":"One-liner punchline under 50 chars"}`;
+  const payload = JSON.stringify({model:"gemini-3.5-flash-lite",systemInstruction:{parts:[{text:sysPrompt}]},contents:[{role:"user",parts:[{text:`${p1Name}: ${p1Text}\n\n${p2Name}: ${p2Text}`}]}],generationConfig:{responseMimeType:"application/json",temperature:0.9}});
+  const delays = [1500, 3000, 4500];
+  try{
+    let verdict = null, lastErr = null;
+    for(let attempt = 0; attempt <= delays.length; attempt++){
+      try{
+        const res = await fetch("/api/verdict", {method:"POST",headers:{"Content-Type":"application/json"},body:payload});
+        const raw = await res.text(); let data = {}; try{data = JSON.parse(raw);}catch(_){}
+        if(!res.ok){
+          const msg = typeof data.error === "string" ? data.error : (data.error?.message || `HTTP ${res.status}`);
+          if(attempt < delays.length && isRetryable(res.status, msg)){await sleep(delays[attempt]);continue;}
+          const ne = new Error(msg); ne.noRetry = true; ne.status = res.status; throw ne;
+        }
+        const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        const s = text.indexOf("{"), e = text.lastIndexOf("}");
+        if(s < 0 || e < 0) throw new Error("Invalid verdict JSON");
+        verdict = JSON.parse(text.slice(s, e + 1)); break;
+      }catch(err){
+        lastErr = err; const msg = err && err.message ? err.message : "";
+        if(!err.noRetry && attempt < delays.length && (/invalid verdict json/i.test(msg) || isRetryable(0, msg))){await sleep(delays[attempt]);continue;}
+        throw err;
+      }
+    }
+    if(!verdict) throw lastErr || new Error("No verdict");
+    const rawF = Number(verdict.p1_fault);
+    let p1f = Number.isFinite(rawF) ? Math.max(1, Math.min(99, Math.round(rawF))) : 55;
+    if(p1f === 50) p1f = 55;
+    verdict.p1_fault = p1f; verdict.p2_fault = 100 - p1f;
+    if(!verdict.guilty_name) verdict.guilty_name = p1f > verdict.p2_fault ? p1Name : p2Name;
+    if(!verdict.penalty_target) verdict.penalty_target = verdict.guilty_name;
+    currentVerdict = verdict; currentMeta = {p1Name, p2Name, selectedJudge, lang: currentLang};
+    renderVerdict(verdict, currentMeta, true);
+  }catch(err){
+    const msg = err && err.message ? err.message : "";
+    showFormError(isRetryable(err?.status || 0, msg) ? cur.errBusy : cur.errGeneric);
+  }finally{clearInterval(stepTimer); overlay.classList.remove("show"); judgeBtn.disabled = false;}
+};
+function renderVerdict(v, meta, locked){
+  const cur = I18N[meta.lang] || L();
+  document.getElementById("inputScreen").style.display = "none";
+  document.getElementById("verdictScreen").classList.add("show");
+  document.getElementById("verdictCard").classList.toggle("blurred", locked);
+  const g = v.guilty_name || meta.p1Name, pt = v.penalty_target || v.guilty_name || meta.p1Name;
+  document.getElementById("vStamp").textContent = cur.stampFmt(g);
+  document.getElementById("vTitle").textContent = v.verdict_title || "";
+  document.getElementById("vP1Label").textContent = `${meta.p1Name}: ${v.p1_fault}%`;
+  document.getElementById("vP2Label").textContent = `${meta.p2Name}: ${v.p2_fault}%`;
+  document.getElementById("vBar1").style.width = `${v.p1_fault}%`;
+  document.getElementById("vBar2").style.width = `${v.p2_fault}%`;
+  document.getElementById("vC1Who").textContent = meta.p1Name;
+  document.getElementById("vC1Text").textContent = v.p1_charge || "";
+  document.getElementById("vC2Who").textContent = meta.p2Name;
+  document.getElementById("vC2Text").textContent = v.p2_charge || "";
+  document.getElementById("vReason").textContent = v.reasoning || "";
+  document.getElementById("vPenTarget").textContent = cur.penTargetFmt(pt);
+  document.getElementById("vPenText").textContent = v.penalty_mission || "";
+  document.getElementById("vQuote").textContent = v.share_quote ? `"${v.share_quote}"` : "";
+  scrollTopNow();
+}
+function unlockUI(){const c=document.getElementById("verdictCard");c.classList.remove("blurred");c.classList.add("shake");playUnlock();setTimeout(()=>c.classList.remove("shake"),400);}
+document.getElementById("unlockBtn").onclick = () => {
+  if(STRIPE_PAYMENT_LINK && STRIPE_PAYMENT_LINK.startsWith("https://")){
+    try{if(currentVerdict && currentMeta) localStorage.setItem(STORAGE_KEY_PENDING, JSON.stringify({verdict:currentVerdict,meta:currentMeta}));}catch(_){}
+    window.location.href = STRIPE_PAYMENT_LINK;
+  }else{unlockUI();}
+};
+function checkUnlockReturn(){
+  const params = new URLSearchParams(window.location.search);
+  if(params.get("unlocked") === "1"){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY_PENDING);
+      if(raw){
+        const parsed = JSON.parse(raw);
+        if(parsed && parsed.verdict && parsed.meta){
+          if(parsed.meta.lang && I18N[parsed.meta.lang]) applyLanguage(parsed.meta.lang, currentLang);
+          currentVerdict = parsed.verdict; currentMeta = parsed.meta;
+          renderVerdict(currentVerdict, currentMeta, false); playUnlock();
+          localStorage.removeItem(STORAGE_KEY_PENDING);
+        }
+      }
+    }catch(_){}
+    try{window.history.replaceState({}, "", window.location.pathname);}catch(_){}
+  }
+}
+if(document.readyState === "loading"){window.addEventListener("DOMContentLoaded", checkUnlockReturn);}else{checkUnlockReturn();}
+document.getElementById("resetBtn").onclick = () => {document.getElementById("verdictScreen").classList.remove("show");document.getElementById("inputScreen").style.display = "block";showFormError("");scrollTopNow();};
+function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines){
+  const lines = []; let line = "";
+  for(const ch of Array.from(text || "")){const test = line + ch;if(ctx.measureText(test).width > maxWidth && line){lines.push(line.trim());line = ch;}else{line = test;}}
+  if(line) lines.push(line.trim());
+  lines.slice(0, maxLines).forEach((ln, i) => ctx.fillText(ln, x, y + i * lineHeight, maxWidth));
+}
+document.getElementById("shareBtn").onclick = () => {
+  if(!currentVerdict || !currentMeta) return;
+  const cur = I18N[currentMeta.lang] || L(), c = document.getElementById("shareCanvas"), ctx = c.getContext("2d");
+  const sans = "'Inter','Hiragino Sans','Apple SD Gothic Neo','PingFang SC',sans-serif";
+  const serif = "'Playfair Display','Hiragino Mincho ProN','Apple SD Gothic Neo','PingFang SC',serif";
+  ctx.fillStyle = "#09090B"; ctx.fillRect(0, 0, 1080, 1920);
+  ctx.strokeStyle = "#D6B25E"; ctx.lineWidth = 8; ctx.strokeRect(60, 60, 960, 1800);
+  ctx.fillStyle = "#D6B25E"; ctx.font = `bold 46px ${serif}`; ctx.textAlign = "center";
+  ctx.fillText("⚖️ VERDICT AI", 540, 200);
+  ctx.fillStyle = "#EF4444"; ctx.font = `bold 42px ${sans}`;
+  ctx.fillText(cur.canvasGuiltyFmt(currentVerdict.guilty_name || currentMeta.p1Name), 540, 320, 860);
+  ctx.fillStyle = "#F4F4F5"; ctx.font = `bold 56px ${serif}`;
+  drawWrappedText(ctx, currentVerdict.verdict_title || "", 540, 450, 840, 74, 3);
+  ctx.fillStyle = "#FB7185"; ctx.font = `bold 48px ${sans}`;
+  ctx.fillText(`${currentMeta.p1Name} ${currentVerdict.p1_fault}%  vs  ${currentMeta.p2Name} ${currentVerdict.p2_fault}%`, 540, 720, 860);
+  ctx.fillStyle = "#D6B25E"; ctx.font = `bold 38px ${sans}`;
+  ctx.fillText(cur.canvasPenaltyLabel, 540, 900);
+  ctx.fillStyle = "#E4E4E7"; ctx.font = `38px ${sans}`;
+  drawWrappedText(ctx, currentVerdict.penalty_mission || "", 540, 990, 840, 58, 5);
+  ctx.fillStyle = "#A1A1AA"; ctx.font = `italic 36px ${serif}`;
+  drawWrappedText(ctx, currentVerdict.share_quote ? `"${currentVerdict.share_quote}"` : "", 540, 1620, 840, 52, 3);
+  const link = document.createElement("a"); link.download = "verdict-ai-result.png"; link.href = c.toDataURL("image/png"); link.click();
+};
+</script>
+</body>
+</html>
